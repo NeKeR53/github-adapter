@@ -1,7 +1,9 @@
 {
   "contractVersion": "1.0.0",
   "pinnedGhVersion": "2.92.0",
-  "description": "Machine-readable Compatibility Contract for ga. Pins one gh version (ADR-0004) derived from the real gh binary (ADR-0017). Provider adapters implement this contract (ADR-0003/0006).",
+  "description": "Provider-facing index of the ga Compatibility Contract. Pins one gh version (ADR-0004). The normative command surface (commands, subcommands, aliases, flags, arguments, env, exit codes) is derived from the real gh binary (ADR-0017) and lives in gh-contract.json (ADR-0006). Custom adapters target that manifest (ADR-0003).",
+  "commandSurface": "contract/gh-contract.json",
+  "commandReference": "docs/generated/gh-command-reference.md",
   "processBehavior": {
     "preservesArgs": true,
     "preservesEnv": true,
@@ -10,6 +12,10 @@
     "preservesExitStatus": true
   },
   "exitStatuses": {
+    "success": 0,
+    "failure": 1,
+    "cancelled": 2,
+    "authRequired": 4,
     "unsupportedCapability": 3
   },
   "providers": {

@@ -4,7 +4,7 @@
 GO ?= go
 BIN := bin
 
-.PHONY: all build test vet fmt docs cross clean
+.PHONY: all build test vet fmt contract docs cross clean
 
 all: build
 
@@ -22,6 +22,12 @@ vet:
 fmt:
 	gofmt -w .
 
+# Derive the normative machine-readable contract from the pinned gh binary
+# (ADR-0006/0017). Requires gh 2.92.0 on PATH or GH_BIN set.
+contract:
+	$(GO) run ./cmd/gen-contract
+
+# Regenerate human-readable references from the contract (ADR-0006).
 docs:
 	$(GO) run ./cmd/gen-docs
 

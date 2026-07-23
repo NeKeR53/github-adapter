@@ -63,13 +63,28 @@ bin/ga doctor                    # verify shim + PATH order + availability
 
 ## Compatibility Contract
 
-`ga` pins exactly one `gh` version per release (ADR-0004), derived from the real
-`gh 2.92.0` binary (ADR-0017). The machine-readable contract lives in
-`contract/contract.json` (ADR-0006). The GitLab adapter classifies the entire
-`gh` command surface as supported, partial, or unsupported; unsupported requests
-return a stable Unsupported Capability failure with exit status 3 (ADR-0002).
-The human-readable matrix is generated with `make docs` into
-`docs/generated/gitlab-compatibility-matrix.md`.
+`ga` pins exactly one `gh` version per release (ADR-0004). The **normative,
+machine-readable command surface** — every command, subcommand, alias, flag,
+value placeholder, argument block, environment variable, and exit code — is
+derived directly from the real `gh 2.92.0` binary (ADR-0017) and stored in
+[`contract/gh-contract.json`](contract/gh-contract.json). A Provider Adapter
+(official or custom) targets this manifest to reproduce `gh` behavior
+(ADR-0003). `contract/contract.json` is the small index that points to it.
+
+Regenerate the manifest from the pinned binary:
+
+```sh
+make contract          # needs gh 2.92.0 on PATH, or GH_BIN=/path/to/gh
+make docs              # render human-readable references from the manifest
+```
+
+`make docs` produces a browsable
+[`gh` command reference](docs/generated/gh-command-reference.md) and the GitLab
+[compatibility matrix](docs/generated/gitlab-compatibility-matrix.md) from the
+same source of truth (ADR-0006). The GitLab adapter classifies the entire `gh`
+command surface as supported, partial, or unsupported; unsupported requests
+return a stable Unsupported Capability failure with exit status 3 (ADR-0002),
+and a test asserts every matrix entry names a real command in the contract.
 
 Credentials are never reinterpreted across providers: GitHub tokens are stripped
 before invoking the GitLab adapter, which relies on `glab` for auth
