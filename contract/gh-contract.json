@@ -219,7 +219,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "agent-task list",
@@ -269,7 +275,27 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "completedAt",
+          "createdAt",
+          "id",
+          "name",
+          "pullRequestNumber",
+          "pullRequestState",
+          "pullRequestTitle",
+          "pullRequestUrl",
+          "repository",
+          "state",
+          "updatedAt",
+          "user"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "agent-task view",
@@ -329,7 +355,27 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "completedAt",
+          "createdAt",
+          "id",
+          "name",
+          "pullRequestNumber",
+          "pullRequestState",
+          "pullRequestTitle",
+          "pullRequestUrl",
+          "repository",
+          "state",
+          "updatedAt",
+          "user"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "alias",
@@ -372,7 +418,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "alias import",
@@ -394,7 +446,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "alias list",
@@ -412,7 +470,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "alias set",
@@ -440,7 +504,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "api",
@@ -550,7 +620,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "attestation",
@@ -630,7 +706,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "attestation trusted-root",
@@ -670,7 +752,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "attestation verify",
@@ -824,7 +912,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "auth",
@@ -913,7 +1007,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "auth logout",
@@ -944,7 +1044,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "auth refresh",
@@ -998,7 +1104,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "auth setup-git",
@@ -1029,7 +1141,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "auth status",
@@ -1083,7 +1201,16 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "hosts"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "auth switch",
@@ -1114,7 +1241,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "auth token",
@@ -1145,7 +1278,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "browse",
@@ -1225,7 +1364,13 @@
         }
       ],
       "arguments": "A browser location can be specified using arguments in the following format: - by number for issue or pull request, e.g. \"123\"; or - by path for opening folders and files, e.g. \"cmd/gh/main.go\"; or - by commit SHA",
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "cache",
@@ -1253,7 +1398,13 @@
         "delete",
         "list"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "cache delete",
@@ -1296,7 +1447,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "cache list",
@@ -1378,7 +1535,22 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "createdAt",
+          "id",
+          "key",
+          "lastAccessedAt",
+          "ref",
+          "sizeInBytes",
+          "version"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "co",
@@ -1428,7 +1600,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace",
@@ -1509,7 +1687,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace cp",
@@ -1565,7 +1749,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace create",
@@ -1652,7 +1842,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace delete",
@@ -1720,7 +1916,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace edit",
@@ -1771,7 +1973,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace jupyter",
@@ -1808,7 +2016,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace list",
@@ -1882,7 +2096,25 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "createdAt",
+          "displayName",
+          "gitStatus",
+          "lastUsedAt",
+          "machineName",
+          "name",
+          "owner",
+          "repository",
+          "state",
+          "vscsTarget"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "codespace logs",
@@ -1925,7 +2157,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace ports",
@@ -1986,7 +2224,19 @@
         "forward",
         "visibility"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "browseUrl",
+          "label",
+          "sourcePort",
+          "visibility"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "codespace ports forward",
@@ -2021,7 +2271,13 @@
           "description": "Filter codespace selection by repository owner (username or org)"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace ports visibility",
@@ -2056,7 +2312,13 @@
           "description": "Filter codespace selection by repository owner (username or org)"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace rebuild",
@@ -2098,7 +2360,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace ssh",
@@ -2164,7 +2432,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace stop",
@@ -2215,7 +2489,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "codespace view",
@@ -2272,7 +2552,35 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "billableOwner",
+          "createdAt",
+          "devcontainerPath",
+          "displayName",
+          "environmentId",
+          "gitStatus",
+          "idleTimeoutMinutes",
+          "lastUsedAt",
+          "location",
+          "machineDisplayName",
+          "machineName",
+          "name",
+          "owner",
+          "prebuild",
+          "recentFolders",
+          "repository",
+          "retentionExpiresAt",
+          "retentionPeriodDays",
+          "state",
+          "vscsTarget"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "completion",
@@ -2296,7 +2604,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "config",
@@ -2332,7 +2646,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "config get",
@@ -2356,7 +2676,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "config list",
@@ -2383,7 +2709,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "config set",
@@ -2407,7 +2739,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "copilot",
@@ -2429,7 +2767,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "extension",
@@ -2485,7 +2829,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "extension create",
@@ -2508,14 +2858,26 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "extension exec",
       "name": "exec",
       "summary": "Execute an installed extension",
       "description": "extension \"--help\" not found",
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "extension install",
@@ -2543,7 +2905,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "extension list",
@@ -2561,7 +2929,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "extension remove",
@@ -2576,7 +2950,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "extension search",
@@ -2650,7 +3030,43 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "createdAt",
+          "defaultBranch",
+          "description",
+          "forksCount",
+          "fullName",
+          "hasDownloads",
+          "hasIssues",
+          "hasPages",
+          "hasProjects",
+          "hasWiki",
+          "homepage",
+          "id",
+          "isArchived",
+          "isDisabled",
+          "isFork",
+          "isPrivate",
+          "language",
+          "license",
+          "name",
+          "openIssuesCount",
+          "owner",
+          "pushedAt",
+          "size",
+          "stargazersCount",
+          "updatedAt",
+          "url",
+          "visibility",
+          "watchersCount"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "extension upgrade",
@@ -2682,7 +3098,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "gist",
@@ -2722,7 +3144,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "gist create",
@@ -2768,7 +3196,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "gist delete",
@@ -2790,7 +3224,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "gist edit",
@@ -2835,7 +3275,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "gist list",
@@ -2883,7 +3329,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "gist rename",
@@ -2898,7 +3350,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "gist view",
@@ -2939,7 +3397,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "gpg-key",
@@ -2983,7 +3447,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "gpg-key delete",
@@ -3006,7 +3476,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "gpg-key list",
@@ -3024,7 +3500,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue",
@@ -3066,7 +3548,13 @@
         "unpin",
         "view"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue close",
@@ -3110,7 +3598,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue comment",
@@ -3180,7 +3674,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue create",
@@ -3281,7 +3781,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "issue delete",
@@ -3310,7 +3816,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue develop",
@@ -3366,7 +3878,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue edit",
@@ -3459,7 +3977,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue list",
@@ -3573,7 +4097,36 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "assignees",
+          "author",
+          "body",
+          "closed",
+          "closedAt",
+          "closedByPullRequestsReferences",
+          "comments",
+          "createdAt",
+          "id",
+          "isPinned",
+          "labels",
+          "milestone",
+          "number",
+          "projectCards",
+          "projectItems",
+          "reactionGroups",
+          "state",
+          "stateReason",
+          "title",
+          "updatedAt",
+          "url"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "issue lock",
@@ -3604,7 +4157,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue pin",
@@ -3626,7 +4185,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue reopen",
@@ -3657,7 +4222,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue status",
@@ -3701,7 +4272,36 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "assignees",
+          "author",
+          "body",
+          "closed",
+          "closedAt",
+          "closedByPullRequestsReferences",
+          "comments",
+          "createdAt",
+          "id",
+          "isPinned",
+          "labels",
+          "milestone",
+          "number",
+          "projectCards",
+          "projectItems",
+          "reactionGroups",
+          "state",
+          "stateReason",
+          "title",
+          "updatedAt",
+          "url"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "issue transfer",
@@ -3723,7 +4323,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue unlock",
@@ -3745,7 +4351,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue unpin",
@@ -3767,7 +4379,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "issue view",
@@ -3823,7 +4441,36 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "assignees",
+          "author",
+          "body",
+          "closed",
+          "closedAt",
+          "closedByPullRequestsReferences",
+          "comments",
+          "createdAt",
+          "id",
+          "isPinned",
+          "labels",
+          "milestone",
+          "number",
+          "projectCards",
+          "projectItems",
+          "reactionGroups",
+          "state",
+          "stateReason",
+          "title",
+          "updatedAt",
+          "url"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "label",
@@ -3854,7 +4501,13 @@
         "edit",
         "list"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "label clone",
@@ -3884,7 +4537,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "label create",
@@ -3928,7 +4587,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "label delete",
@@ -3957,7 +4622,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "label edit",
@@ -4002,7 +4673,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "label list",
@@ -4081,7 +4758,23 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "color",
+          "createdAt",
+          "description",
+          "id",
+          "isDefault",
+          "name",
+          "updatedAt",
+          "url"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "licenses",
@@ -4096,7 +4789,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "org",
@@ -4141,7 +4840,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr",
@@ -4186,7 +4891,13 @@
         "update-branch",
         "view"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr checkout",
@@ -4236,7 +4947,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr checks",
@@ -4308,7 +5025,24 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "bucket",
+          "completedAt",
+          "description",
+          "event",
+          "link",
+          "name",
+          "startedAt",
+          "state",
+          "workflow"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "pr close",
@@ -4345,7 +5079,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr comment",
@@ -4415,7 +5155,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr create",
@@ -4569,7 +5315,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "pr diff",
@@ -4622,7 +5374,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr edit",
@@ -4734,7 +5492,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr list",
@@ -4855,7 +5619,61 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "additions",
+          "assignees",
+          "author",
+          "autoMergeRequest",
+          "baseRefName",
+          "baseRefOid",
+          "body",
+          "changedFiles",
+          "closed",
+          "closedAt",
+          "closingIssuesReferences",
+          "comments",
+          "commits",
+          "createdAt",
+          "deletions",
+          "files",
+          "fullDatabaseId",
+          "headRefName",
+          "headRefOid",
+          "headRepository",
+          "headRepositoryOwner",
+          "id",
+          "isCrossRepository",
+          "isDraft",
+          "labels",
+          "latestReviews",
+          "maintainerCanModify",
+          "mergeCommit",
+          "mergeStateStatus",
+          "mergeable",
+          "mergedAt",
+          "mergedBy",
+          "milestone",
+          "number",
+          "potentialMergeCommit",
+          "projectCards",
+          "projectItems",
+          "reactionGroups",
+          "reviewDecision",
+          "reviewRequests",
+          "reviews",
+          "state",
+          "statusCheckRollup",
+          "title",
+          "updatedAt",
+          "url"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "pr lock",
@@ -4886,7 +5704,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr merge",
@@ -4983,7 +5807,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr ready",
@@ -5012,7 +5842,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr reopen",
@@ -5043,7 +5879,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr revert",
@@ -5094,7 +5936,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr review",
@@ -5150,7 +5998,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr status",
@@ -5200,7 +6054,61 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "additions",
+          "assignees",
+          "author",
+          "autoMergeRequest",
+          "baseRefName",
+          "baseRefOid",
+          "body",
+          "changedFiles",
+          "closed",
+          "closedAt",
+          "closingIssuesReferences",
+          "comments",
+          "commits",
+          "createdAt",
+          "deletions",
+          "files",
+          "fullDatabaseId",
+          "headRefName",
+          "headRefOid",
+          "headRepository",
+          "headRepositoryOwner",
+          "id",
+          "isCrossRepository",
+          "isDraft",
+          "labels",
+          "latestReviews",
+          "maintainerCanModify",
+          "mergeCommit",
+          "mergeStateStatus",
+          "mergeable",
+          "mergedAt",
+          "mergedBy",
+          "milestone",
+          "number",
+          "potentialMergeCommit",
+          "projectCards",
+          "projectItems",
+          "reactionGroups",
+          "reviewDecision",
+          "reviewRequests",
+          "reviews",
+          "state",
+          "statusCheckRollup",
+          "title",
+          "updatedAt",
+          "url"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "pr unlock",
@@ -5222,7 +6130,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr update-branch",
@@ -5251,7 +6165,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "pr view",
@@ -5307,7 +6227,61 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "additions",
+          "assignees",
+          "author",
+          "autoMergeRequest",
+          "baseRefName",
+          "baseRefOid",
+          "body",
+          "changedFiles",
+          "closed",
+          "closedAt",
+          "closingIssuesReferences",
+          "comments",
+          "commits",
+          "createdAt",
+          "deletions",
+          "files",
+          "fullDatabaseId",
+          "headRefName",
+          "headRefOid",
+          "headRepository",
+          "headRepositoryOwner",
+          "id",
+          "isCrossRepository",
+          "isDraft",
+          "labels",
+          "latestReviews",
+          "maintainerCanModify",
+          "mergeCommit",
+          "mergeStateStatus",
+          "mergeable",
+          "mergedAt",
+          "mergedBy",
+          "milestone",
+          "number",
+          "potentialMergeCommit",
+          "projectCards",
+          "projectItems",
+          "reactionGroups",
+          "reviewDecision",
+          "reviewRequests",
+          "reviews",
+          "state",
+          "statusCheckRollup",
+          "title",
+          "updatedAt",
+          "url"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "preview",
@@ -5340,7 +6314,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "project",
@@ -5424,7 +6404,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project copy",
@@ -5484,7 +6470,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project create",
@@ -5533,7 +6525,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project delete",
@@ -5576,7 +6574,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project edit",
@@ -5644,7 +6648,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project field-create",
@@ -5705,7 +6715,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project field-delete",
@@ -5748,7 +6764,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project field-list",
@@ -5798,7 +6820,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project item-add",
@@ -5847,7 +6875,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project item-archive",
@@ -5901,7 +6935,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project item-create",
@@ -5956,7 +6996,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project item-delete",
@@ -6005,7 +7051,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project item-edit",
@@ -6107,7 +7159,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project item-list",
@@ -6163,7 +7221,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project link",
@@ -6200,7 +7264,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "project list",
@@ -6264,7 +7334,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project mark-template",
@@ -6312,7 +7388,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "project unlink",
@@ -6349,7 +7431,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "project view",
@@ -6398,7 +7486,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "release",
@@ -6434,7 +7528,13 @@
         "verify-asset",
         "view"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "release create",
@@ -6537,7 +7637,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "release delete",
@@ -6572,7 +7678,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "release delete-asset",
@@ -6602,7 +7714,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "release download",
@@ -6664,7 +7782,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "release edit",
@@ -6747,7 +7871,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "release list",
@@ -6818,7 +7948,23 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "createdAt",
+          "isDraft",
+          "isImmutable",
+          "isLatest",
+          "isPrerelease",
+          "name",
+          "publishedAt",
+          "tagName"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "release upload",
@@ -6847,7 +7993,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "release verify",
@@ -6891,7 +8043,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "release verify-asset",
@@ -6935,7 +8093,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "release view",
@@ -6985,7 +8149,33 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "apiUrl",
+          "assets",
+          "author",
+          "body",
+          "createdAt",
+          "databaseId",
+          "id",
+          "isDraft",
+          "isImmutable",
+          "isPrerelease",
+          "name",
+          "publishedAt",
+          "tagName",
+          "tarballUrl",
+          "targetCommitish",
+          "uploadUrl",
+          "url",
+          "zipballUrl"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "repo",
@@ -7042,7 +8232,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo autolink",
@@ -7072,7 +8268,13 @@
         "list",
         "view"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo autolink create",
@@ -7105,7 +8307,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo autolink delete",
@@ -7134,7 +8342,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo autolink list",
@@ -7187,7 +8401,19 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "id",
+          "isAlphanumeric",
+          "keyPrefix",
+          "urlTemplate"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "repo autolink view",
@@ -7231,7 +8457,19 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "id",
+          "isAlphanumeric",
+          "keyPrefix",
+          "urlTemplate"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "repo clone",
@@ -7260,7 +8498,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo create",
@@ -7382,7 +8626,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "repo delete",
@@ -7404,7 +8654,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo deploy-key",
@@ -7433,7 +8689,13 @@
         "delete",
         "list"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo deploy-key add",
@@ -7470,7 +8732,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo deploy-key delete",
@@ -7492,7 +8760,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo deploy-key list",
@@ -7539,7 +8813,20 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "createdAt",
+          "id",
+          "key",
+          "readOnly",
+          "title"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "repo edit",
@@ -7681,7 +8968,13 @@
         }
       ],
       "arguments": "A repository can be supplied as an argument in any of the following formats: - \"OWNER/REPO\" - by URL, e.g. \"https://github.com/OWNER/REPO\"",
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "repo fork",
@@ -7731,7 +9024,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo gitignore",
@@ -7768,7 +9067,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo gitignore view",
@@ -7783,7 +9088,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo license",
@@ -7820,7 +9131,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo license view",
@@ -7843,7 +9160,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo list",
@@ -7929,7 +9252,82 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "archivedAt",
+          "assignableUsers",
+          "codeOfConduct",
+          "contactLinks",
+          "createdAt",
+          "defaultBranchRef",
+          "deleteBranchOnMerge",
+          "description",
+          "diskUsage",
+          "forkCount",
+          "fundingLinks",
+          "hasDiscussionsEnabled",
+          "hasIssuesEnabled",
+          "hasProjectsEnabled",
+          "hasWikiEnabled",
+          "homepageUrl",
+          "id",
+          "isArchived",
+          "isBlankIssuesEnabled",
+          "isEmpty",
+          "isFork",
+          "isInOrganization",
+          "isMirror",
+          "isPrivate",
+          "isSecurityPolicyEnabled",
+          "isTemplate",
+          "isUserConfigurationRepository",
+          "issueTemplates",
+          "issues",
+          "labels",
+          "languages",
+          "latestRelease",
+          "licenseInfo",
+          "mentionableUsers",
+          "mergeCommitAllowed",
+          "milestones",
+          "mirrorUrl",
+          "name",
+          "nameWithOwner",
+          "openGraphImageUrl",
+          "owner",
+          "parent",
+          "primaryLanguage",
+          "projects",
+          "projectsV2",
+          "pullRequestTemplates",
+          "pullRequests",
+          "pushedAt",
+          "rebaseMergeAllowed",
+          "repositoryTopics",
+          "securityPolicyUrl",
+          "squashMergeAllowed",
+          "sshUrl",
+          "stargazerCount",
+          "templateRepository",
+          "updatedAt",
+          "url",
+          "usesCustomOpenGraphImage",
+          "viewerCanAdminister",
+          "viewerDefaultCommitEmail",
+          "viewerDefaultMergeMethod",
+          "viewerHasStarred",
+          "viewerPermission",
+          "viewerPossibleCommitEmails",
+          "viewerSubscription",
+          "visibility",
+          "watchers"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "repo rename",
@@ -7959,7 +9357,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo set-default",
@@ -7988,7 +9392,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo sync",
@@ -8024,7 +9434,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo unarchive",
@@ -8047,7 +9463,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "repo view",
@@ -8097,7 +9519,82 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "archivedAt",
+          "assignableUsers",
+          "codeOfConduct",
+          "contactLinks",
+          "createdAt",
+          "defaultBranchRef",
+          "deleteBranchOnMerge",
+          "description",
+          "diskUsage",
+          "forkCount",
+          "fundingLinks",
+          "hasDiscussionsEnabled",
+          "hasIssuesEnabled",
+          "hasProjectsEnabled",
+          "hasWikiEnabled",
+          "homepageUrl",
+          "id",
+          "isArchived",
+          "isBlankIssuesEnabled",
+          "isEmpty",
+          "isFork",
+          "isInOrganization",
+          "isMirror",
+          "isPrivate",
+          "isSecurityPolicyEnabled",
+          "isTemplate",
+          "isUserConfigurationRepository",
+          "issueTemplates",
+          "issues",
+          "labels",
+          "languages",
+          "latestRelease",
+          "licenseInfo",
+          "mentionableUsers",
+          "mergeCommitAllowed",
+          "milestones",
+          "mirrorUrl",
+          "name",
+          "nameWithOwner",
+          "openGraphImageUrl",
+          "owner",
+          "parent",
+          "primaryLanguage",
+          "projects",
+          "projectsV2",
+          "pullRequestTemplates",
+          "pullRequests",
+          "pushedAt",
+          "rebaseMergeAllowed",
+          "repositoryTopics",
+          "securityPolicyUrl",
+          "squashMergeAllowed",
+          "sshUrl",
+          "stargazerCount",
+          "templateRepository",
+          "updatedAt",
+          "url",
+          "usesCustomOpenGraphImage",
+          "viewerCanAdminister",
+          "viewerDefaultCommitEmail",
+          "viewerDefaultMergeMethod",
+          "viewerHasStarred",
+          "viewerPermission",
+          "viewerPossibleCommitEmails",
+          "viewerSubscription",
+          "visibility",
+          "watchers"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "ruleset",
@@ -8129,7 +9626,13 @@
         "list",
         "view"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "ruleset check",
@@ -8164,7 +9667,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "ruleset list",
@@ -8217,7 +9726,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "ruleset view",
@@ -8260,7 +9775,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "run",
@@ -8293,7 +9814,13 @@
         "view",
         "watch"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "run cancel",
@@ -8322,7 +9849,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "run delete",
@@ -8344,7 +9877,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "run download",
@@ -8389,7 +9928,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "run list",
@@ -8497,7 +10042,31 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "attempt",
+          "conclusion",
+          "createdAt",
+          "databaseId",
+          "displayTitle",
+          "event",
+          "headBranch",
+          "headSha",
+          "name",
+          "number",
+          "startedAt",
+          "status",
+          "updatedAt",
+          "url",
+          "workflowDatabaseId",
+          "workflowName"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "run rerun",
@@ -8539,7 +10108,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "run view",
@@ -8624,7 +10199,32 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "attempt",
+          "conclusion",
+          "createdAt",
+          "databaseId",
+          "displayTitle",
+          "event",
+          "headBranch",
+          "headSha",
+          "jobs",
+          "name",
+          "number",
+          "startedAt",
+          "status",
+          "updatedAt",
+          "url",
+          "workflowDatabaseId",
+          "workflowName"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "run watch",
@@ -8665,7 +10265,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "search",
@@ -8780,7 +10386,20 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "path",
+          "repository",
+          "sha",
+          "textMatches",
+          "url"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "search commits",
@@ -8932,7 +10551,23 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "author",
+          "commit",
+          "committer",
+          "id",
+          "parents",
+          "repository",
+          "sha",
+          "url"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "search issues",
@@ -9162,7 +10797,32 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "assignees",
+          "author",
+          "authorAssociation",
+          "body",
+          "closedAt",
+          "commentsCount",
+          "createdAt",
+          "id",
+          "isLocked",
+          "isPullRequest",
+          "labels",
+          "number",
+          "repository",
+          "state",
+          "title",
+          "updatedAt",
+          "url"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "search prs",
@@ -9441,7 +11101,33 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "assignees",
+          "author",
+          "authorAssociation",
+          "body",
+          "closedAt",
+          "commentsCount",
+          "createdAt",
+          "id",
+          "isDraft",
+          "isLocked",
+          "isPullRequest",
+          "labels",
+          "number",
+          "repository",
+          "state",
+          "title",
+          "updatedAt",
+          "url"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "search repos",
@@ -9604,7 +11290,43 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "createdAt",
+          "defaultBranch",
+          "description",
+          "forksCount",
+          "fullName",
+          "hasDownloads",
+          "hasIssues",
+          "hasPages",
+          "hasProjects",
+          "hasWiki",
+          "homepage",
+          "id",
+          "isArchived",
+          "isDisabled",
+          "isFork",
+          "isPrivate",
+          "language",
+          "license",
+          "name",
+          "openIssuesCount",
+          "owner",
+          "pushedAt",
+          "size",
+          "stargazersCount",
+          "updatedAt",
+          "url",
+          "visibility",
+          "watchersCount"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "secret",
@@ -9633,7 +11355,13 @@
         "list",
         "set"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "secret delete",
@@ -9687,7 +11415,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "secret list",
@@ -9761,7 +11495,20 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "name",
+          "numSelectedRepos",
+          "selectedReposURL",
+          "updatedAt",
+          "visibility"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "secret set",
@@ -9850,7 +11597,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "skill",
@@ -9940,7 +11693,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "skill preview",
@@ -9965,7 +11724,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "skill publish",
@@ -9998,7 +11763,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "skill search",
@@ -10054,7 +11825,21 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "description",
+          "namespace",
+          "path",
+          "repo",
+          "skillName",
+          "stars"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "skill update",
@@ -10097,7 +11882,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "ssh-key",
@@ -10147,7 +11938,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "ssh-key delete",
@@ -10170,7 +11967,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "ssh-key list",
@@ -10188,7 +11991,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "status",
@@ -10219,7 +12028,13 @@
           "description": "Show help for command"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "variable",
@@ -10249,7 +12064,13 @@
         "list",
         "set"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "variable delete",
@@ -10290,7 +12111,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "variable get",
@@ -10348,7 +12175,22 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "createdAt",
+          "name",
+          "numSelectedRepos",
+          "selectedReposURL",
+          "updatedAt",
+          "value",
+          "visibility"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "variable list",
@@ -10409,7 +12251,22 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "createdAt",
+          "name",
+          "numSelectedRepos",
+          "selectedReposURL",
+          "updatedAt",
+          "value",
+          "visibility"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "variable set",
@@ -10475,7 +12332,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "workflow",
@@ -10506,7 +12369,13 @@
         "run",
         "view"
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "workflow disable",
@@ -10528,7 +12397,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "workflow enable",
@@ -10550,7 +12425,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "workflow list",
@@ -10610,7 +12491,19 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "jsonFields": [
+          "id",
+          "name",
+          "path",
+          "state"
+        ],
+        "supportsJQ": true,
+        "supportsTemplate": true
+      }
     },
     {
       "path": "workflow run",
@@ -10660,7 +12553,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": true,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     },
     {
       "path": "workflow view",
@@ -10703,7 +12602,13 @@
           "description": "Select another repository using the [HOST/]OWNER/REPO format"
         }
       ],
-      "isGroup": false
+      "isGroup": false,
+      "output": {
+        "defaultFormat": "text",
+        "supportsJSON": false,
+        "supportsJQ": false,
+        "supportsTemplate": false
+      }
     }
   ]
 }

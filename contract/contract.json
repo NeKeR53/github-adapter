@@ -11,6 +11,12 @@
     "preservesSignals": true,
     "preservesExitStatus": true
   },
+  "outputConformance": {
+    "defaultFormat": "text (line-based)",
+    "structured": "commands advertising --json expose an exact, enumerated field set captured per command in gh-contract.json",
+    "formatting": ["--json <fields>", "--jq <expression>", "--template <goTemplate>"],
+    "scenarioValues": "ids, titles, dates, and urls are validated as typed variables/patterns, not fixed byte strings (ADR-0006)"
+  },
   "exitStatuses": {
     "success": 0,
     "failure": 1,

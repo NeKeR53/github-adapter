@@ -71,6 +71,22 @@ derived directly from the real `gh 2.92.0` binary (ADR-0017) and stored in
 (official or custom) targets this manifest to reproduce `gh` behavior
 (ADR-0003). `contract/contract.json` is the small index that points to it.
 
+### Output conformance
+
+The contract also pins the **observable output format** each command must
+reproduce (ADR-0006):
+
+- Default output is line-based text.
+- Every command that supports `--json` carries the exact, enumerated set of
+  JSON field names `gh` exposes (probed from the pinned binary — e.g. `gh pr
+  list` has 46 fields), plus whether `--jq` and `--template` formatting apply.
+- Scenario-dependent values (ids, titles, dates, urls) are treated as typed
+  variables/patterns, not fixed strings, so conformance stays exact on
+  structure and format without hardcoding impossible byte-for-byte values.
+
+An adapter therefore knows precisely which fields a `--json` response must
+contain and how clients may reshape it.
+
 Regenerate the manifest from the pinned binary:
 
 ```sh

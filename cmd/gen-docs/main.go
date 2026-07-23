@@ -118,6 +118,34 @@ func writeCommand(b *strings.Builder, cmd *ghcontract.Command) {
 	if cmd.Arguments != "" {
 		fmt.Fprintf(b, "Arguments: %s\n\n", mdEscape(cmd.Arguments))
 	}
+	writeOutput(b, cmd.Output)
+}
+
+// writeOutput renders a command's observable output contract (ADR-0006).
+func writeOutput(b *strings.Builder, o *ghcontract.Output) {
+	if o == nil {
+		return
+	}
+	fmt.Fprintf(b, "Output: default %s", o.DefaultFormat)
+	if o.SupportsJSON {
+		fmt.Fprintf(b, "; `--json` supported")
+		if o.SupportsJQ {
+			fmt.Fprintf(b, ", `--jq`")
+		}
+		if o.SupportsTemplate {
+			fmt.Fprintf(b, ", `--template`")
+		}
+		fmt.Fprintf(b, ".\n\n")
+		if len(o.JSONFields) > 0 {
+			fmt.Fprintf(b, "JSON fields (%d): %s\n\n", len(o.JSONFields),
+				"`"+strings.Join(o.JSONFields, "`, `")+"`")
+		}
+		return
+	}
+	if o.SupportsTemplate {
+		fmt.Fprintf(b, "; `--template` supported")
+	}
+	fmt.Fprintf(b, ".\n\n")
 }
 
 func firstSentence(s string) string {

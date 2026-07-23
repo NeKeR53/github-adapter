@@ -80,6 +80,11 @@ func crawl(ghPath, path string, out map[string]*Command) error {
 	}
 	cmd := parseHelp(path, help)
 	out[path] = cmd
+	// Leaf commands may expose a JSON output contract; capture it exactly
+	// (ADR-0006).
+	if !cmd.IsGroup {
+		cmd.Output = extractOutput(ghPath, path, cmd)
+	}
 	for _, sub := range cmd.Subcommands {
 		childPath := strings.TrimSpace(path + " " + sub)
 		if err := crawl(ghPath, childPath, out); err != nil {
@@ -259,4 +264,69 @@ func extractEnv(ghPath string) []EnvVar {
 
 func collapseSpace(s string) string {
 	return strings.Join(strings.Fields(s), " ")
+}
+
+// hasFlag reports whether the command (own or inherited) declares a flag.
+func hasFlag(cmd *Command, long string) bool {
+	for _, f := range cmd.Flags {
+		if f.Long == long {
+			return true
+		}
+	}
+	for _, f := range cmd.InheritedFlags {
+		if f.Long == long {
+			return true
+		}
+	}
+	return false
+}
+
+// jsonFieldRe matches an indented field name line from the `--json` probe.
+var jsonFieldRe = regexp.MustCompile(`^\s{2,}([a-zA-Z][a-zA-Z0-9_]*)\s*$`)
+
+// extractOutput records the observable output contract for a leaf command. When
+// the command supports `--json`, it probes the pinned binary for the exact
+// field set gh emits (ADR-0006).
+func extractOutput(ghPath, path string, cmd *Command) *Output {
+	supportsJSON := hasFlag(cmd, "json")
+	out := &Output{
+		DefaultFormat:    "text",
+		SupportsJSON:     supportsJSON,
+		SupportsJQ:       hasFlag(cmd, "jq"),
+		SupportsTemplate: hasFlag(cmd, "template"),
+	}
+	if !supportsJSON {
+		return out
+	}
+	out.JSONFields = probeJSONFields(ghPath, path)
+	return out
+}
+
+// probeJSONFields runs `gh <path> --json` with no field argument, which makes
+// gh print the exact set of available JSON fields to stderr and exit non-zero.
+func probeJSONFields(ghPath, path string) []string {
+	args := append(splitPath(path), "--json")
+	c := exec.Command(ghPath, args...)
+	var buf bytes.Buffer
+	c.Stdout = &buf
+	c.Stderr = &buf
+	_ = c.Run()
+	out := buf.String()
+	if !strings.Contains(out, "Specify one or more comma-separated fields") {
+		return nil
+	}
+	var fields []string
+	seen := map[string]bool{}
+	sc := bufio.NewScanner(strings.NewReader(out))
+	for sc.Scan() {
+		if m := jsonFieldRe.FindStringSubmatch(sc.Text()); m != nil {
+			name := m[1]
+			if !seen[name] {
+				seen[name] = true
+				fields = append(fields, name)
+			}
+		}
+	}
+	sort.Strings(fields)
+	return fields
 }

@@ -82,3 +82,54 @@ func TestManifestExitAndEnv(t *testing.T) {
 		t.Error("contract missing GH_TOKEN environment variable")
 	}
 }
+
+func TestManifestJSONOutputSchema(t *testing.T) {
+	c := loadManifest(t)
+	prList, ok := c.Find("pr list")
+	if !ok {
+		t.Fatal("pr list missing")
+	}
+	if prList.Output == nil {
+		t.Fatal("pr list has no output contract")
+	}
+	o := prList.Output
+	if !o.SupportsJSON || !o.SupportsJQ || !o.SupportsTemplate {
+		t.Fatalf("pr list output flags = %+v", o)
+	}
+	want := map[string]bool{"number": false, "title": false, "state": false, "url": false, "author": false}
+	for _, f := range o.JSONFields {
+		if _, ok := want[f]; ok {
+			want[f] = true
+		}
+	}
+	for name, seen := range want {
+		if !seen {
+			t.Errorf("pr list JSON schema missing field %q", name)
+		}
+	}
+	// The field list must be sorted and unique for stable conformance.
+	for i := 1; i < len(o.JSONFields); i++ {
+		if o.JSONFields[i-1] >= o.JSONFields[i] {
+			t.Fatalf("JSON fields not strictly sorted at %d: %q,%q",
+				i, o.JSONFields[i-1], o.JSONFields[i])
+		}
+	}
+}
+
+func TestManifestTextOnlyCommandHasNoJSONFields(t *testing.T) {
+	c := loadManifest(t)
+	// pr create returns a URL as text and does not support --json.
+	prCreate, ok := c.Find("pr create")
+	if !ok {
+		t.Fatal("pr create missing")
+	}
+	if prCreate.Output == nil {
+		t.Fatal("pr create has no output contract")
+	}
+	if prCreate.Output.SupportsJSON {
+		t.Errorf("pr create should not support --json")
+	}
+	if len(prCreate.Output.JSONFields) != 0 {
+		t.Errorf("pr create should have no JSON fields, got %v", prCreate.Output.JSONFields)
+	}
+}

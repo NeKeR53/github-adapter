@@ -45,10 +45,31 @@ type Command struct {
 	// IsGroup reports whether this command only groups subcommands (no leaf
 	// behavior of its own).
 	IsGroup bool `json:"isGroup"`
+	// Output describes the observable output contract for this command (ADR-0006).
+	Output *Output `json:"output,omitempty"`
 
 	// summaries maps a child name to its one-line summary, captured while
 	// parsing this command's subcommand listing.
 	summaries map[string]string `json:"-"`
+}
+
+// Output captures the observable output contract of a leaf command so an
+// adapter can reproduce it exactly (ADR-0006). Scenario-dependent values (ids,
+// titles, dates, urls) are not fixed here; instead the JSON schema enumerates
+// the exact set of fields gh can emit, and formatting support flags record how
+// clients may reshape it.
+type Output struct {
+	// DefaultFormat is the default rendering, "text" for line-based output.
+	DefaultFormat string `json:"defaultFormat"`
+	// SupportsJSON reports whether the command accepts `--json fields`.
+	SupportsJSON bool `json:"supportsJSON"`
+	// JSONFields is the exact, sorted set of field names gh exposes through
+	// `--json` for this command (probed from the pinned binary).
+	JSONFields []string `json:"jsonFields,omitempty"`
+	// SupportsJQ reports whether `--jq` post-filtering is available.
+	SupportsJQ bool `json:"supportsJQ"`
+	// SupportsTemplate reports whether `--template` formatting is available.
+	SupportsTemplate bool `json:"supportsTemplate"`
 }
 
 // ExitCode documents one process exit status in the contract.

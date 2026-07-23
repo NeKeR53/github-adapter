@@ -81,6 +81,8 @@ gh agent-task create [<task description>] [flags]
 | `--from-file` | -F | file | Read task description from file (use "-" to read from standard input) |
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
 
+Output: default text.
+
 ### `gh agent-task list`
 
 List agent tasks (preview)
@@ -96,6 +98,10 @@ gh agent-task list [flags]
 | `--limit` | -L | int | Maximum number of agent tasks to fetch (default 30) |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | Open agent tasks in the browser |
+
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (12): `completedAt`, `createdAt`, `id`, `name`, `pullRequestNumber`, `pullRequestState`, `pullRequestTitle`, `pullRequestUrl`, `repository`, `state`, `updatedAt`, `user`
 
 ### `gh agent-task view`
 
@@ -114,6 +120,10 @@ gh agent-task view [<session-id> | <pr-number> | <pr-url> | <pr-branch>] [flags]
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | Open agent task in the browser |
+
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (12): `completedAt`, `createdAt`, `id`, `name`, `pullRequestNumber`, `pullRequestState`, `pullRequestTitle`, `pullRequestUrl`, `repository`, `state`, `updatedAt`, `user`
 
 ### `gh alias`
 
@@ -137,6 +147,8 @@ gh alias delete {<alias> | --all} [flags]
 |---|---|---|---|
 | `--all` |  | — | Delete all aliases |
 
+Output: default text.
+
 ### `gh alias import`
 
 Import aliases from a YAML file
@@ -149,6 +161,8 @@ gh alias import [<filename> | -] [flags]
 |---|---|---|---|
 | `--clobber` |  | — | Overwrite existing aliases of the same name |
 
+Output: default text.
+
 ### `gh alias list`
 
 List your aliases
@@ -158,6 +172,8 @@ gh alias list [flags]
 ```
 
 Aliases: ls
+
+Output: default text.
 
 ### `gh alias set`
 
@@ -171,6 +187,8 @@ gh alias set <alias> <expansion> [flags]
 |---|---|---|---|
 | `--clobber` |  | — | Overwrite existing aliases of the same name |
 | `--shell` | -s | — | Declare an alias to be passed through a shell interpreter |
+
+Output: default text.
 
 ### `gh api`
 
@@ -197,6 +215,8 @@ gh api <endpoint> [flags]
 | `--slurp` |  | — | Use with "--paginate" to return an array of all pages of either JSON arrays or objects |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--verbose` |  | — | Include full HTTP request and response in the output |
+
+Output: default text; `--template` supported.
 
 ### `gh attestation`
 
@@ -227,6 +247,8 @@ gh attestation download [<file-path> | oci://<image-uri>] [--owner | --repo] [fl
 | `--predicate-type` |  | string | Filter attestations by provided predicate type |
 | `--repo` | -R | string | Repository name in the format <owner>/<repo> |
 
+Output: default text.
+
 ### `gh attestation trusted-root`
 
 Output trusted_root.jsonl contents, likely for offline verification
@@ -241,6 +263,8 @@ gh attestation trusted-root [--tuf-url <url> --tuf-root <file-path>] [--verify-o
 | `--tuf-root` |  | string | Path to the TUF root.json file on disk |
 | `--tuf-url` |  | string | URL to the TUF repository mirror |
 | `--verify-only` |  | — | Don't output trusted_root.jsonl contents |
+
+Output: default text.
 
 ### `gh attestation verify`
 
@@ -275,6 +299,8 @@ gh attestation verify [<file-path> | oci://<image-uri>] [--owner | --repo] [flag
 | `--source-ref` |  | string | Enforce that the git ref associated with the source repository matches the provided value |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--template` supported.
+
 ### `gh auth`
 
 Authenticate gh and git with GitHub
@@ -304,6 +330,8 @@ gh auth login [flags]
 | `--web` | -w | — | Open a browser to authenticate |
 | `--with-token` |  | — | Read token from standard input |
 
+Output: default text.
+
 ### `gh auth logout`
 
 Log out of a GitHub account
@@ -316,6 +344,8 @@ gh auth logout [flags]
 |---|---|---|---|
 | `--hostname` | -h | string | The hostname of the GitHub instance to log out of |
 | `--user` | -u | string | The account to log out of |
+
+Output: default text.
 
 ### `gh auth refresh`
 
@@ -334,6 +364,8 @@ gh auth refresh [flags]
 | `--reset-scopes` |  | — | Reset authentication scopes to the default minimum set of scopes |
 | `--scopes` | -s | strings | Additional authentication scopes for gh to have |
 
+Output: default text.
+
 ### `gh auth setup-git`
 
 Setup git with GitHub CLI
@@ -346,6 +378,8 @@ gh auth setup-git [flags]
 |---|---|---|---|
 | `--force` | -f | --hostname | Force setup even if the host is not known. Must be used in conjunction with --hostname |
 | `--hostname` | -h | string | The hostname to configure git for |
+
+Output: default text.
 
 ### `gh auth status`
 
@@ -364,6 +398,10 @@ gh auth status [flags]
 | `--show-token` | -t | — | Display the auth token |
 | `--template` |  | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (1): `hosts`
+
 ### `gh auth switch`
 
 Switch active GitHub account
@@ -377,6 +415,8 @@ gh auth switch [flags]
 | `--hostname` | -h | string | The hostname of the GitHub instance to switch account for |
 | `--user` | -u | string | The account to switch to |
 
+Output: default text.
+
 ### `gh auth token`
 
 Print the authentication token gh uses for a hostname and account
@@ -389,6 +429,8 @@ gh auth token [flags]
 |---|---|---|---|
 | `--hostname` | -h | string | The hostname of the GitHub instance authenticated with |
 | `--user` | -u | string | The account to output the token for |
+
+Output: default text.
 
 ### `gh browse`
 
@@ -413,6 +455,8 @@ gh browse [<number> | <path> | <commit-sha>] [flags]
 
 Arguments: A browser location can be specified using arguments in the following format: - by number for issue or pull request, e.g. "123"; or - by path for opening folders and files, e.g. "cmd/gh/main.go"; or - by commit SHA
 
+Output: default text.
+
 ### `gh cache`
 
 Manage GitHub Actions caches
@@ -427,6 +471,8 @@ Subcommands: delete, list
 |---|---|---|---|
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
 
+Output: default text.
+
 ### `gh cache delete`
 
 Delete GitHub Actions caches
@@ -440,6 +486,8 @@ gh cache delete [<cache-id> | <cache-key> | --all] [flags]
 | `--all` | -a | — | Delete all caches, can be used with --ref to delete all caches for a specific ref |
 | `--ref` | -r | string | Delete by cache key and ref, formatted as refs/heads/<branch name> or refs/pull/<number>/merge |
 | `--succeed-on-no-caches` |  | --all | Return exit code 0 if no caches found. Must be used in conjunction with --all |
+
+Output: default text.
 
 ### `gh cache list`
 
@@ -462,6 +510,10 @@ Aliases: ls
 | `--sort` | -S | string | Sort fetched caches: {created_at\|last_accessed_at\|size_in_bytes} (default "last_accessed_at") |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (7): `createdAt`, `id`, `key`, `lastAccessedAt`, `ref`, `sizeInBytes`, `version`
+
 ### `gh co`
 
 Alias for "pr checkout"
@@ -478,6 +530,8 @@ Aliases: co
 | `--detach` |  | — | Checkout PR with a detached HEAD |
 | `--force` | -f | — | Reset the existing local branch to the latest state of the pull request |
 | `--recurse-submodules` |  | — | Update all submodules after checkout |
+
+Output: default text.
 
 ### `gh codespace`
 
@@ -507,6 +561,8 @@ gh codespace code [flags]
 | `--repo-owner` |  | string | Filter codespace selection by repository owner (username or org) |
 | `--web` | -w | — | Use the web version of Visual Studio Code |
 
+Output: default text.
+
 ### `gh codespace cp`
 
 Copy files between local and remote file systems
@@ -523,6 +579,8 @@ gh codespace cp [-e] [-r] [-- [<scp flags>...]] <sources>... <dest>
 | `--recursive` | -r | — | Recursively copy directories |
 | `--repo` | -R | string | Filter codespace selection by repository name (user/repo) |
 | `--repo-owner` |  | string | Filter codespace selection by repository owner (username or org) |
+
+Output: default text.
 
 ### `gh codespace create`
 
@@ -546,6 +604,8 @@ gh codespace create [flags]
 | `--status` | -s | — | Show status of post-create command and dotfiles |
 | `--web` | -w | — | Create codespace from browser, cannot be used with --display-name, --idle-timeout, or --retention-period |
 
+Output: default text.
+
 ### `gh codespace delete`
 
 Delete codespaces
@@ -565,6 +625,8 @@ gh codespace delete [flags]
 | `--repo-owner` |  | string | Filter codespace selection by repository owner (username or org) |
 | `--user` | -u | username | The username to delete codespaces for (used with --org) |
 
+Output: default text.
+
 ### `gh codespace edit`
 
 Edit a codespace
@@ -581,6 +643,8 @@ gh codespace edit [flags]
 | `--repo` | -R | string | Filter codespace selection by repository name (user/repo) |
 | `--repo-owner` |  | string | Filter codespace selection by repository owner (username or org) |
 
+Output: default text.
+
 ### `gh codespace jupyter`
 
 Open a codespace in JupyterLab
@@ -594,6 +658,8 @@ gh codespace jupyter [flags]
 | `--codespace` | -c | string | Name of the codespace |
 | `--repo` | -R | string | Filter codespace selection by repository name (user/repo) |
 | `--repo-owner` |  | string | Filter codespace selection by repository owner (username or org) |
+
+Output: default text.
 
 ### `gh codespace list`
 
@@ -616,6 +682,10 @@ Aliases: ls
 | `--user` | -u | username | The username to list codespaces for (used with --org) |
 | `--web` | -w | — | List codespaces in the web browser, cannot be used with --user or --org |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (10): `createdAt`, `displayName`, `gitStatus`, `lastUsedAt`, `machineName`, `name`, `owner`, `repository`, `state`, `vscsTarget`
+
 ### `gh codespace logs`
 
 Access codespace logs
@@ -630,6 +700,8 @@ gh codespace logs [flags]
 | `--follow` | -f | — | Tail and follow the logs |
 | `--repo` | -R | string | Filter codespace selection by repository name (user/repo) |
 | `--repo-owner` |  | string | Filter codespace selection by repository owner (username or org) |
+
+Output: default text.
 
 ### `gh codespace ports`
 
@@ -650,6 +722,10 @@ Subcommands: forward, visibility
 | `--repo-owner` |  | string | Filter codespace selection by repository owner (username or org) |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (4): `browseUrl`, `label`, `sourcePort`, `visibility`
+
 ### `gh codespace ports forward`
 
 Forward ports
@@ -658,6 +734,8 @@ Forward ports
 gh codespace ports forward <remote-port>:<local-port>... [flags]
 ```
 
+Output: default text.
+
 ### `gh codespace ports visibility`
 
 Change the visibility of the forwarded port
@@ -665,6 +743,8 @@ Change the visibility of the forwarded port
 ```
 gh codespace ports visibility <port>:{public|private|org}... [flags]
 ```
+
+Output: default text.
 
 ### `gh codespace rebuild`
 
@@ -680,6 +760,8 @@ gh codespace rebuild [flags]
 | `--full` |  | — | Perform a full rebuild |
 | `--repo` | -R | string | Filter codespace selection by repository name (user/repo) |
 | `--repo-owner` |  | string | Filter codespace selection by repository owner (username or org) |
+
+Output: default text.
 
 ### `gh codespace ssh`
 
@@ -700,6 +782,8 @@ gh codespace ssh [<flags>...] [-- <ssh-flags>...] [<command>]
 | `--repo-owner` |  | string | Filter codespace selection by repository owner (username or org) |
 | `--server-port` |  | int | SSH server port number (0 => pick unused) |
 
+Output: default text.
+
 ### `gh codespace stop`
 
 Stop a running codespace
@@ -715,6 +799,8 @@ gh codespace stop [flags]
 | `--repo` | -R | string | Filter codespace selection by repository name (user/repo) |
 | `--repo-owner` |  | string | Filter codespace selection by repository owner (username or org) |
 | `--user` | -u | username | The username to stop codespace for (used with --org) |
+
+Output: default text.
 
 ### `gh codespace view`
 
@@ -733,6 +819,10 @@ gh codespace view [flags]
 | `--repo-owner` |  | string | Filter codespace selection by repository owner (username or org) |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (20): `billableOwner`, `createdAt`, `devcontainerPath`, `displayName`, `environmentId`, `gitStatus`, `idleTimeoutMinutes`, `lastUsedAt`, `location`, `machineDisplayName`, `machineName`, `name`, `owner`, `prebuild`, `recentFolders`, `repository`, `retentionExpiresAt`, `retentionPeriodDays`, `state`, `vscsTarget`
+
 ### `gh completion`
 
 Generate shell completion scripts
@@ -744,6 +834,8 @@ gh completion -s <shell>
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--shell` | -s | string | Shell type: {bash\|zsh\|fish\|powershell} |
+
+Output: default text.
 
 ### `gh config`
 
@@ -763,6 +855,8 @@ Clear the cli cache
 gh config clear-cache [flags]
 ```
 
+Output: default text.
+
 ### `gh config get`
 
 Print the value of a given configuration key
@@ -774,6 +868,8 @@ gh config get <key> [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--host` | -h | string | Get per-host setting |
+
+Output: default text.
 
 ### `gh config list`
 
@@ -789,6 +885,8 @@ Aliases: ls
 |---|---|---|---|
 | `--host` | -h | string | Get per-host configuration |
 
+Output: default text.
+
 ### `gh config set`
 
 Update configuration with a value for the given key
@@ -801,6 +899,8 @@ gh config set <key> <value> [flags]
 |---|---|---|---|
 | `--host` | -h | string | Set per-host setting |
 
+Output: default text.
+
 ### `gh copilot`
 
 Run the GitHub Copilot CLI (preview)
@@ -812,6 +912,8 @@ gh copilot [flags] [args]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--remove` |  | — | Remove the downloaded Copilot CLI |
+
+Output: default text.
 
 ### `gh extension`
 
@@ -838,6 +940,8 @@ gh extension browse [flags]
 | `--debug` |  | — | Log to /tmp/extBrowse-* |
 | `--single-column` | -s | — | Render TUI with only one column of text |
 
+Output: default text.
+
 ### `gh extension create`
 
 Create a new extension
@@ -850,9 +954,13 @@ gh extension create [<name>] [flags]
 |---|---|---|---|
 | `--precompiled` |  | string | Create a precompiled extension. Possible values: go, other |
 
+Output: default text.
+
 ### `gh extension exec`
 
 Execute an installed extension
+
+Output: default text.
 
 ### `gh extension install`
 
@@ -867,6 +975,8 @@ gh extension install <repository> [flags]
 | `--force` |  | — | Force upgrade extension, or ignore if latest already installed |
 | `--pin` |  | string | Pin extension to a release tag or commit ref |
 
+Output: default text.
+
 ### `gh extension list`
 
 List installed extension commands
@@ -877,6 +987,8 @@ gh extension list [flags]
 
 Aliases: ls
 
+Output: default text.
+
 ### `gh extension remove`
 
 Remove an installed extension
@@ -884,6 +996,8 @@ Remove an installed extension
 ```
 gh extension remove <name> [flags]
 ```
+
+Output: default text.
 
 ### `gh extension search`
 
@@ -905,6 +1019,10 @@ gh extension search [<query>] [flags]
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | Open the search query in the web browser |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (28): `createdAt`, `defaultBranch`, `description`, `forksCount`, `fullName`, `hasDownloads`, `hasIssues`, `hasPages`, `hasProjects`, `hasWiki`, `homepage`, `id`, `isArchived`, `isDisabled`, `isFork`, `isPrivate`, `language`, `license`, `name`, `openIssuesCount`, `owner`, `pushedAt`, `size`, `stargazersCount`, `updatedAt`, `url`, `visibility`, `watchersCount`
+
 ### `gh extension upgrade`
 
 Upgrade installed extensions
@@ -918,6 +1036,8 @@ gh extension upgrade {<name> | --all} [flags]
 | `--all` |  | — | Upgrade all extensions |
 | `--dry-run` |  | — | Only display upgrades |
 | `--force` |  | — | Force upgrade extension |
+
+Output: default text.
 
 ### `gh gist`
 
@@ -939,6 +1059,8 @@ Clone a gist locally
 gh gist clone <gist> [<directory>] [-- <gitflags>...]
 ```
 
+Output: default text.
+
 ### `gh gist create`
 
 Create a new gist
@@ -956,6 +1078,8 @@ Aliases: new
 | `--public` | -p | — | List the gist publicly (default "secret") |
 | `--web` | -w | — | Open the web browser with created gist |
 
+Output: default text.
+
 ### `gh gist delete`
 
 Delete a gist
@@ -967,6 +1091,8 @@ gh gist delete {<id> | <url>} [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--yes` |  | — | Confirm deletion without prompting |
+
+Output: default text.
 
 ### `gh gist edit`
 
@@ -982,6 +1108,8 @@ gh gist edit {<id> | <url>} [<filename>] [flags]
 | `--desc` | -d | string | New description for the gist |
 | `--filename` | -f | string | Select a file to edit |
 | `--remove` | -r | string | Remove a file from the gist |
+
+Output: default text.
 
 ### `gh gist list`
 
@@ -1001,6 +1129,8 @@ Aliases: ls
 | `--public` |  | — | Show only public gists |
 | `--secret` |  | — | Show only secret gists |
 
+Output: default text.
+
 ### `gh gist rename`
 
 Rename a file in a gist
@@ -1008,6 +1138,8 @@ Rename a file in a gist
 ```
 gh gist rename {<id> | <url>} <old-filename> <new-filename> [flags]
 ```
+
+Output: default text.
 
 ### `gh gist view`
 
@@ -1023,6 +1155,8 @@ gh gist view [<id> | <url>] [flags]
 | `--files` |  | — | List file names from the gist |
 | `--raw` | -r | — | Print raw instead of rendered gist contents |
 | `--web` | -w | — | Open gist in the browser |
+
+Output: default text.
 
 ### `gh gpg-key`
 
@@ -1046,6 +1180,8 @@ gh gpg-key add [<key-file>] [flags]
 |---|---|---|---|
 | `--title` | -t | string | Title for the new key |
 
+Output: default text.
+
 ### `gh gpg-key delete`
 
 Delete a GPG key from your GitHub account
@@ -1058,6 +1194,8 @@ gh gpg-key delete <key-id> [flags]
 |---|---|---|---|
 | `--yes` | -y | — | Skip the confirmation prompt |
 
+Output: default text.
+
 ### `gh gpg-key list`
 
 Lists GPG keys in your GitHub account
@@ -1067,6 +1205,8 @@ gh gpg-key list [flags]
 ```
 
 Aliases: ls
+
+Output: default text.
 
 ### `gh issue`
 
@@ -1084,6 +1224,8 @@ Subcommands: create, list, status, close, comment, delete, develop, edit, lock, 
 
 Arguments: An issue can be supplied as argument in any of the following formats: - by number, e.g. "123"; or - by URL, e.g. "https://github.com/OWNER/REPO/issues/123".
 
+Output: default text.
+
 ### `gh issue close`
 
 Close issue
@@ -1097,6 +1239,8 @@ gh issue close {<number> | <url>} [flags]
 | `--comment` | -c | string | Leave a closing comment |
 | `--duplicate-of` |  | string | Mark as duplicate of another issue by number or URL |
 | `--reason` | -r | string | Reason for closing: {completed\|not planned\|duplicate} |
+
+Output: default text.
 
 ### `gh issue comment`
 
@@ -1116,6 +1260,8 @@ gh issue comment {<number> | <url>} [flags]
 | `--editor` | -e | — | Skip prompts and open the text editor to write the body in |
 | `--web` | -w | — | Open the web browser to write the comment |
 | `--yes` |  | — | Skip the delete confirmation prompt when --delete-last is provided |
+
+Output: default text.
 
 ### `gh issue create`
 
@@ -1141,6 +1287,8 @@ Aliases: new
 | `--title` | -t | string | Supply a title. Will prompt for one otherwise. |
 | `--web` | -w | — | Open the browser to create an issue |
 
+Output: default text; `--template` supported.
+
 ### `gh issue delete`
 
 Delete issue
@@ -1152,6 +1300,8 @@ gh issue delete {<number> | <url>} [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--yes` |  | — | Confirm deletion without prompting |
+
+Output: default text.
 
 ### `gh issue develop`
 
@@ -1168,6 +1318,8 @@ gh issue develop {<number> | <url>} [flags]
 | `--checkout` | -c | — | Checkout the branch after creating it |
 | `--list` | -l | — | List linked branches for the issue |
 | `--name` | -n | string | Name of the branch to create |
+
+Output: default text.
 
 ### `gh issue edit`
 
@@ -1190,6 +1342,8 @@ gh issue edit {<numbers> | <urls>} [flags]
 | `--remove-milestone` |  | — | Remove the milestone association from the issue |
 | `--remove-project` |  | title | Remove the issue from projects by title |
 | `--title` | -t | string | Set the new title. |
+
+Output: default text.
 
 ### `gh issue list`
 
@@ -1217,6 +1371,10 @@ Aliases: ls
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | List issues in the web browser |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (21): `assignees`, `author`, `body`, `closed`, `closedAt`, `closedByPullRequestsReferences`, `comments`, `createdAt`, `id`, `isPinned`, `labels`, `milestone`, `number`, `projectCards`, `projectItems`, `reactionGroups`, `state`, `stateReason`, `title`, `updatedAt`, `url`
+
 ### `gh issue lock`
 
 Lock issue conversation
@@ -1229,6 +1387,8 @@ gh issue lock {<number> | <url>} [flags]
 |---|---|---|---|
 | `--reason` | -r | string | Optional reason for locking conversation (off_topic, resolved, spam, too_heated). |
 
+Output: default text.
+
 ### `gh issue pin`
 
 Pin a issue
@@ -1236,6 +1396,8 @@ Pin a issue
 ```
 gh issue pin {<number> | <url>} [flags]
 ```
+
+Output: default text.
 
 ### `gh issue reopen`
 
@@ -1248,6 +1410,8 @@ gh issue reopen {<number> | <url>} [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--comment` | -c | string | Add a reopening comment |
+
+Output: default text.
 
 ### `gh issue status`
 
@@ -1263,6 +1427,10 @@ gh issue status [flags]
 | `--json` |  | fields | Output JSON with the specified fields |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (21): `assignees`, `author`, `body`, `closed`, `closedAt`, `closedByPullRequestsReferences`, `comments`, `createdAt`, `id`, `isPinned`, `labels`, `milestone`, `number`, `projectCards`, `projectItems`, `reactionGroups`, `state`, `stateReason`, `title`, `updatedAt`, `url`
+
 ### `gh issue transfer`
 
 Transfer issue to another repository
@@ -1270,6 +1438,8 @@ Transfer issue to another repository
 ```
 gh issue transfer {<number> | <url>} <destination-repo> [flags]
 ```
+
+Output: default text.
 
 ### `gh issue unlock`
 
@@ -1279,6 +1449,8 @@ Unlock issue conversation
 gh issue unlock {<number> | <url>} [flags]
 ```
 
+Output: default text.
+
 ### `gh issue unpin`
 
 Unpin a issue
@@ -1286,6 +1458,8 @@ Unpin a issue
 ```
 gh issue unpin {<number> | <url>} [flags]
 ```
+
+Output: default text.
 
 ### `gh issue view`
 
@@ -1303,6 +1477,10 @@ gh issue view {<number> | <url>} [flags]
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | Open an issue in the browser |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (21): `assignees`, `author`, `body`, `closed`, `closedAt`, `closedByPullRequestsReferences`, `comments`, `createdAt`, `id`, `isPinned`, `labels`, `milestone`, `number`, `projectCards`, `projectItems`, `reactionGroups`, `state`, `stateReason`, `title`, `updatedAt`, `url`
+
 ### `gh label`
 
 Manage labels
@@ -1317,6 +1495,8 @@ Subcommands: clone, create, delete, edit, list
 |---|---|---|---|
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
 
+Output: default text.
+
 ### `gh label clone`
 
 Clones labels from one repository to another
@@ -1328,6 +1508,8 @@ gh label clone <source-repository> [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--force` | -f | — | Overwrite labels in the destination repository |
+
+Output: default text.
 
 ### `gh label create`
 
@@ -1343,6 +1525,8 @@ gh label create <name> [flags]
 | `--description` | -d | string | Description of the label |
 | `--force` | -f | — | Update the label color and description if label already exists |
 
+Output: default text.
+
 ### `gh label delete`
 
 Delete a label from a repository
@@ -1354,6 +1538,8 @@ gh label delete <name> [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--yes` |  | — | Confirm deletion without prompting |
+
+Output: default text.
 
 ### `gh label edit`
 
@@ -1368,6 +1554,8 @@ gh label edit <name> [flags]
 | `--color` | -c | string | Color of the label |
 | `--description` | -d | string | Description of the label |
 | `--name` | -n | string | New name of the label |
+
+Output: default text.
 
 ### `gh label list`
 
@@ -1390,6 +1578,10 @@ Aliases: ls
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | List labels in the web browser |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (8): `color`, `createdAt`, `description`, `id`, `isDefault`, `name`, `updatedAt`, `url`
+
 ### `gh licenses`
 
 View third-party license information
@@ -1397,6 +1589,8 @@ View third-party license information
 ```
 gh licenses [flags]
 ```
+
+Output: default text.
 
 ### `gh org`
 
@@ -1422,6 +1616,8 @@ Aliases: ls
 |---|---|---|---|
 | `--limit` | -L | int | Maximum number of organizations to list (default 30) |
 
+Output: default text.
+
 ### `gh pr`
 
 Manage pull requests
@@ -1437,6 +1633,8 @@ Subcommands: create, list, status, checkout, checks, close, comment, diff, edit,
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
 
 Arguments: A pull request can be supplied as argument in any of the following formats: - by number, e.g. "123"; - by URL, e.g. "https://github.com/OWNER/REPO/pull/123"; or - by the name of its head branch, e.g. "patch-1" or "OWNER:patch-1".
+
+Output: default text.
 
 ### `gh pr checkout`
 
@@ -1454,6 +1652,8 @@ Aliases: co
 | `--detach` |  | — | Checkout PR with a detached HEAD |
 | `--force` | -f | — | Reset the existing local branch to the latest state of the pull request |
 | `--recurse-submodules` |  | — | Update all submodules after checkout |
+
+Output: default text.
 
 ### `gh pr checks`
 
@@ -1474,6 +1674,10 @@ gh pr checks [<number> | <url> | <branch>] [flags]
 | `--watch` |  | — | Watch checks until they finish |
 | `--web` | -w | — | Open the web browser to show details about checks |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (9): `bucket`, `completedAt`, `description`, `event`, `link`, `name`, `startedAt`, `state`, `workflow`
+
 ### `gh pr close`
 
 Close a pull request
@@ -1486,6 +1690,8 @@ gh pr close {<number> | <url> | <branch>} [flags]
 |---|---|---|---|
 | `--comment` | -c | string | Leave a closing comment |
 | `--delete-branch` | -d | — | Delete the local and remote branch after close |
+
+Output: default text.
 
 ### `gh pr comment`
 
@@ -1505,6 +1711,8 @@ gh pr comment [<number> | <url> | <branch>] [flags]
 | `--editor` | -e | — | Skip prompts and open the text editor to write the body in |
 | `--web` | -w | — | Open the web browser to write the comment |
 | `--yes` |  | — | Skip the delete confirmation prompt when --delete-last is provided |
+
+Output: default text.
 
 ### `gh pr create`
 
@@ -1539,6 +1747,8 @@ Aliases: new
 | `--title` | -t | string | Title for the pull request |
 | `--web` | -w | — | Open the web browser to create a pull request |
 
+Output: default text; `--template` supported.
+
 ### `gh pr diff`
 
 View changes in a pull request
@@ -1554,6 +1764,8 @@ gh pr diff [<number> | <url> | <branch>] [flags]
 | `--name-only` |  | — | Display only names of changed files |
 | `--patch` |  | — | Display diff in patch format |
 | `--web` | -w | — | Open the pull request diff in the browser |
+
+Output: default text.
 
 ### `gh pr edit`
 
@@ -1579,6 +1791,8 @@ gh pr edit [<number> | <url> | <branch>] [flags]
 | `--remove-project` |  | title | Remove the pull request from projects by title |
 | `--remove-reviewer` |  | login | Remove reviewers by their login. Use "@copilot" to remove review request from Copilot. |
 | `--title` | -t | string | Set the new title. |
+
+Output: default text.
 
 ### `gh pr list`
 
@@ -1607,6 +1821,10 @@ Aliases: ls
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | List pull requests in the web browser |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (46): `additions`, `assignees`, `author`, `autoMergeRequest`, `baseRefName`, `baseRefOid`, `body`, `changedFiles`, `closed`, `closedAt`, `closingIssuesReferences`, `comments`, `commits`, `createdAt`, `deletions`, `files`, `fullDatabaseId`, `headRefName`, `headRefOid`, `headRepository`, `headRepositoryOwner`, `id`, `isCrossRepository`, `isDraft`, `labels`, `latestReviews`, `maintainerCanModify`, `mergeCommit`, `mergeStateStatus`, `mergeable`, `mergedAt`, `mergedBy`, `milestone`, `number`, `potentialMergeCommit`, `projectCards`, `projectItems`, `reactionGroups`, `reviewDecision`, `reviewRequests`, `reviews`, `state`, `statusCheckRollup`, `title`, `updatedAt`, `url`
+
 ### `gh pr lock`
 
 Lock pull request conversation
@@ -1618,6 +1836,8 @@ gh pr lock {<number> | <url>} [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--reason` | -r | string | Optional reason for locking conversation (off_topic, resolved, spam, too_heated). |
+
+Output: default text.
 
 ### `gh pr merge`
 
@@ -1642,6 +1862,8 @@ gh pr merge [<number> | <url> | <branch>] [flags]
 | `--squash` | -s | — | Squash the commits into one commit and merge it into the base branch |
 | `--subject` | -t | text | Subject text for the merge commit |
 
+Output: default text.
+
 ### `gh pr ready`
 
 Mark a pull request as ready for review
@@ -1654,6 +1876,8 @@ gh pr ready [<number> | <url> | <branch>] [flags]
 |---|---|---|---|
 | `--undo` |  | — | Convert a pull request to "draft" |
 
+Output: default text.
+
 ### `gh pr reopen`
 
 Reopen a pull request
@@ -1665,6 +1889,8 @@ gh pr reopen {<number> | <url> | <branch>} [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--comment` | -c | string | Add a reopening comment |
+
+Output: default text.
 
 ### `gh pr revert`
 
@@ -1680,6 +1906,8 @@ gh pr revert {<number> | <url> | <branch>} [flags]
 | `--body-file` | -F | file | Read body text from file (use "-" to read from standard input) |
 | `--draft` | -d | — | Mark revert pull request as a draft |
 | `--title` | -t | string | Title for the revert pull request |
+
+Output: default text.
 
 ### `gh pr review`
 
@@ -1697,6 +1925,8 @@ gh pr review [<number> | <url> | <branch>] [flags]
 | `--comment` | -c | — | Comment on a pull request |
 | `--request-changes` | -r | — | Request changes on a pull request |
 
+Output: default text.
+
 ### `gh pr status`
 
 Show status of relevant pull requests
@@ -1712,6 +1942,10 @@ gh pr status [flags]
 | `--json` |  | fields | Output JSON with the specified fields |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (46): `additions`, `assignees`, `author`, `autoMergeRequest`, `baseRefName`, `baseRefOid`, `body`, `changedFiles`, `closed`, `closedAt`, `closingIssuesReferences`, `comments`, `commits`, `createdAt`, `deletions`, `files`, `fullDatabaseId`, `headRefName`, `headRefOid`, `headRepository`, `headRepositoryOwner`, `id`, `isCrossRepository`, `isDraft`, `labels`, `latestReviews`, `maintainerCanModify`, `mergeCommit`, `mergeStateStatus`, `mergeable`, `mergedAt`, `mergedBy`, `milestone`, `number`, `potentialMergeCommit`, `projectCards`, `projectItems`, `reactionGroups`, `reviewDecision`, `reviewRequests`, `reviews`, `state`, `statusCheckRollup`, `title`, `updatedAt`, `url`
+
 ### `gh pr unlock`
 
 Unlock pull request conversation
@@ -1719,6 +1953,8 @@ Unlock pull request conversation
 ```
 gh pr unlock {<number> | <url>} [flags]
 ```
+
+Output: default text.
 
 ### `gh pr update-branch`
 
@@ -1731,6 +1967,8 @@ gh pr update-branch [<number> | <url> | <branch>] [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--rebase` |  | — | Update PR branch by rebasing on top of latest base branch |
+
+Output: default text.
 
 ### `gh pr view`
 
@@ -1747,6 +1985,10 @@ gh pr view [<number> | <url> | <branch>] [flags]
 | `--json` |  | fields | Output JSON with the specified fields |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | Open a pull request in the browser |
+
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (46): `additions`, `assignees`, `author`, `autoMergeRequest`, `baseRefName`, `baseRefOid`, `body`, `changedFiles`, `closed`, `closedAt`, `closingIssuesReferences`, `comments`, `commits`, `createdAt`, `deletions`, `files`, `fullDatabaseId`, `headRefName`, `headRefOid`, `headRepository`, `headRepositoryOwner`, `id`, `isCrossRepository`, `isDraft`, `labels`, `latestReviews`, `maintainerCanModify`, `mergeCommit`, `mergeStateStatus`, `mergeable`, `mergedAt`, `mergedBy`, `milestone`, `number`, `potentialMergeCommit`, `projectCards`, `projectItems`, `reactionGroups`, `reviewDecision`, `reviewRequests`, `reviews`, `state`, `statusCheckRollup`, `title`, `updatedAt`, `url`
 
 ### `gh preview`
 
@@ -1765,6 +2007,8 @@ Execute a test program to preview the prompter
 ```
 gh preview prompter [prompt type] [flags]
 ```
+
+Output: default text.
 
 ### `gh project`
 
@@ -1792,6 +2036,8 @@ gh project close [<number>] [flags]
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--undo` |  | — | Reopen a closed project |
 
+Output: default text; `--template` supported.
+
 ### `gh project copy`
 
 Copy a project
@@ -1810,6 +2056,8 @@ gh project copy [<number>] [flags]
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--title` |  | string | Title for the new project |
 
+Output: default text; `--template` supported.
+
 ### `gh project create`
 
 Create a project
@@ -1826,6 +2074,8 @@ gh project create [flags]
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--title` |  | string | Title for the project |
 
+Output: default text; `--template` supported.
+
 ### `gh project delete`
 
 Delete a project
@@ -1840,6 +2090,8 @@ gh project delete [<number>] [flags]
 | `--jq` | -q | expression | Filter JSON output using a jq expression |
 | `--owner` |  | string | Login of the owner. Use "@me" for the current user. |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
+
+Output: default text; `--template` supported.
 
 ### `gh project edit`
 
@@ -1860,6 +2112,8 @@ gh project edit [<number>] [flags]
 | `--title` |  | string | New title for the project |
 | `--visibility` |  | string | Change project visibility: {PUBLIC\|PRIVATE} |
 
+Output: default text; `--template` supported.
+
 ### `gh project field-create`
 
 Create a field in a project
@@ -1878,6 +2132,8 @@ gh project field-create [<number>] [flags]
 | `--single-select-options` |  | strings | Options for SINGLE_SELECT data type |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--template` supported.
+
 ### `gh project field-delete`
 
 Delete a field in a project
@@ -1892,6 +2148,8 @@ gh project field-delete [flags]
 | `--id` |  | string | ID of the field to delete |
 | `--jq` | -q | expression | Filter JSON output using a jq expression |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
+
+Output: default text; `--template` supported.
 
 ### `gh project field-list`
 
@@ -1909,6 +2167,8 @@ gh project field-list [<number>] [flags]
 | `--owner` |  | string | Login of the owner. Use "@me" for the current user. |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--template` supported.
+
 ### `gh project item-add`
 
 Add a pull request or an issue to a project
@@ -1924,6 +2184,8 @@ gh project item-add [<number>] [flags]
 | `--owner` |  | string | Login of the owner. Use "@me" for the current user. |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--url` |  | string | URL of the issue or pull request to add to the project |
+
+Output: default text; `--template` supported.
 
 ### `gh project item-archive`
 
@@ -1942,6 +2204,8 @@ gh project item-archive [<number>] [flags]
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--undo` |  | — | Unarchive an item |
 
+Output: default text; `--template` supported.
+
 ### `gh project item-create`
 
 Create a draft issue item in a project
@@ -1959,6 +2223,8 @@ gh project item-create [<number>] [flags]
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--title` |  | string | Title for the draft issue |
 
+Output: default text; `--template` supported.
+
 ### `gh project item-delete`
 
 Delete an item from a project by ID
@@ -1974,6 +2240,8 @@ gh project item-delete [<number>] [flags]
 | `--jq` | -q | expression | Filter JSON output using a jq expression |
 | `--owner` |  | string | Login of the owner. Use "@me" for the current user. |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
+
+Output: default text; `--template` supported.
 
 ### `gh project item-edit`
 
@@ -2000,6 +2268,8 @@ gh project item-edit [flags]
 | `--text` |  | string | Text value for the field |
 | `--title` |  | string | Title of the draft issue item |
 
+Output: default text; `--template` supported.
+
 ### `gh project item-list`
 
 List the items in a project
@@ -2017,6 +2287,8 @@ gh project item-list [<number>] [flags]
 | `--query` |  | string | Filter items using the Projects filter syntax, e.g. "assignee:octocat -status:Done" |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--template` supported.
+
 ### `gh project link`
 
 Link a project to a repository or a team
@@ -2030,6 +2302,8 @@ gh project link [<number>] [flags]
 | `--owner` |  | string | Login of the owner. Use "@me" for the current user. |
 | `--repo` | -R | string | The repository to be linked to this project |
 | `--team` | -T | string | The team to be linked to this project |
+
+Output: default text.
 
 ### `gh project list`
 
@@ -2051,6 +2325,8 @@ Aliases: ls
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | Open projects list in the browser |
 
+Output: default text; `--template` supported.
+
 ### `gh project mark-template`
 
 Mark a project as a template
@@ -2067,6 +2343,8 @@ gh project mark-template [<number>] [flags]
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--undo` |  | — | Unmark the project as a template. |
 
+Output: default text; `--template` supported.
+
 ### `gh project unlink`
 
 Unlink a project from a repository or a team
@@ -2080,6 +2358,8 @@ gh project unlink [<number>] [flags]
 | `--owner` |  | string | Login of the owner. Use "@me" for the current user. |
 | `--repo` | -R | string | The repository to be unlinked from this project |
 | `--team` | -T | string | The team to be unlinked from this project |
+
+Output: default text.
 
 ### `gh project view`
 
@@ -2097,6 +2377,8 @@ gh project view [<number>] [flags]
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | Open a project in the browser |
 
+Output: default text; `--template` supported.
+
 ### `gh release`
 
 Manage releases
@@ -2110,6 +2392,8 @@ Subcommands: create, list, delete, delete-asset, download, edit, upload, verify,
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
+
+Output: default text.
 
 ### `gh release create`
 
@@ -2137,6 +2421,8 @@ Aliases: new
 | `--title` | -t | string | Release title |
 | `--verify-tag` |  | — | Abort in case the git tag doesn't already exist in the remote repository |
 
+Output: default text.
+
 ### `gh release delete`
 
 Delete a release
@@ -2150,6 +2436,8 @@ gh release delete <tag> [flags]
 | `--cleanup-tag` |  | — | Delete the specified tag in addition to its release |
 | `--yes` | -y | — | Skip the confirmation prompt |
 
+Output: default text.
+
 ### `gh release delete-asset`
 
 Delete an asset from a release
@@ -2161,6 +2449,8 @@ gh release delete-asset <tag> <asset-name> [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--yes` | -y | — | Skip the confirmation prompt |
+
+Output: default text.
 
 ### `gh release download`
 
@@ -2178,6 +2468,8 @@ gh release download [<tag>] [flags]
 | `--output` | -O | file | The file to write a single asset to (use "-" to write to standard output) |
 | `--pattern` | -p | stringArray | Download only assets that match a glob pattern |
 | `--skip-existing` |  | — | Skip downloading when files of the same name exist |
+
+Output: default text.
 
 ### `gh release edit`
 
@@ -2200,6 +2492,8 @@ gh release edit <tag>
 | `--title` | -t | string | Release title |
 | `--verify-tag` |  | — | Abort in case the git tag doesn't already exist in the remote repository |
 
+Output: default text.
+
 ### `gh release list`
 
 List releases in a repository
@@ -2220,6 +2514,10 @@ Aliases: ls
 | `--order` | -O | string | Order of releases returned: {asc\|desc} (default "desc") |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (8): `createdAt`, `isDraft`, `isImmutable`, `isLatest`, `isPrerelease`, `name`, `publishedAt`, `tagName`
+
 ### `gh release upload`
 
 Upload assets to a release
@@ -2231,6 +2529,8 @@ gh release upload <tag> <files>... [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--clobber` |  | — | Delete and re-upload existing assets of the same name |
+
+Output: default text.
 
 ### `gh release verify`
 
@@ -2246,6 +2546,8 @@ gh release verify [<tag>] [flags]
 | `--jq` | -q | expression | Filter JSON output using a jq expression |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--template` supported.
+
 ### `gh release verify-asset`
 
 Verify that a given asset originated from a release
@@ -2259,6 +2561,8 @@ gh release verify-asset [<tag>] <file-path> [flags]
 | `--format` |  | string | Output format: {json} |
 | `--jq` | -q | expression | Filter JSON output using a jq expression |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
+
+Output: default text; `--template` supported.
 
 ### `gh release view`
 
@@ -2274,6 +2578,10 @@ gh release view [<tag>] [flags]
 | `--json` |  | fields | Output JSON with the specified fields |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | Open the release in the browser |
+
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (18): `apiUrl`, `assets`, `author`, `body`, `createdAt`, `databaseId`, `id`, `isDraft`, `isImmutable`, `isPrerelease`, `name`, `publishedAt`, `tagName`, `tarballUrl`, `targetCommitish`, `uploadUrl`, `url`, `zipballUrl`
 
 ### `gh repo`
 
@@ -2299,6 +2607,8 @@ gh repo archive [<repository>] [flags]
 |---|---|---|---|
 | `--yes` | -y | — | Skip the confirmation prompt |
 
+Output: default text.
+
 ### `gh repo autolink`
 
 Manage autolink references
@@ -2312,6 +2622,8 @@ Subcommands: create, delete, list, view
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
+
+Output: default text.
 
 ### `gh repo autolink create`
 
@@ -2327,6 +2639,8 @@ Aliases: new
 |---|---|---|---|
 | `--numeric` | -n | — | Mark autolink as numeric |
 
+Output: default text.
+
 ### `gh repo autolink delete`
 
 Delete an autolink reference
@@ -2338,6 +2652,8 @@ gh repo autolink delete <id> [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--yes` |  | — | Confirm deletion without prompting |
+
+Output: default text.
 
 ### `gh repo autolink list`
 
@@ -2356,6 +2672,10 @@ Aliases: ls
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | List autolink references in the web browser |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (4): `id`, `isAlphanumeric`, `keyPrefix`, `urlTemplate`
+
 ### `gh repo autolink view`
 
 View an autolink reference
@@ -2370,6 +2690,10 @@ gh repo autolink view <id> [flags]
 | `--json` |  | fields | Output JSON with the specified fields |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (4): `id`, `isAlphanumeric`, `keyPrefix`, `urlTemplate`
+
 ### `gh repo clone`
 
 Clone a repository locally
@@ -2382,6 +2706,8 @@ gh repo clone <repository> [<directory>] [-- <gitflags>...]
 |---|---|---|---|
 | `--no-upstream` |  | — | Do not add an upstream remote when cloning a fork |
 | `--upstream-remote-name` | -u | string | Upstream remote name when cloning a fork (default "upstream") |
+
+Output: default text.
 
 ### `gh repo create`
 
@@ -2413,6 +2739,8 @@ Aliases: new
 | `--team` | -t | name | The name of the organization team to be granted access |
 | `--template` | -p | repository | Make the new repository based on a template repository |
 
+Output: default text; `--template` supported.
+
 ### `gh repo delete`
 
 Delete a repository
@@ -2424,6 +2752,8 @@ gh repo delete [<repository>] [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--yes` |  | — | Confirm deletion without prompting |
+
+Output: default text.
 
 ### `gh repo deploy-key`
 
@@ -2439,6 +2769,8 @@ Subcommands: add, delete, list
 |---|---|---|---|
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
 
+Output: default text.
+
 ### `gh repo deploy-key add`
 
 Add a deploy key to a GitHub repository
@@ -2452,6 +2784,8 @@ gh repo deploy-key add <key-file> [flags]
 | `--allow-write` | -w | — | Allow write access for the key |
 | `--title` | -t | string | Title of the new key |
 
+Output: default text.
+
 ### `gh repo deploy-key delete`
 
 Delete a deploy key from a GitHub repository
@@ -2459,6 +2793,8 @@ Delete a deploy key from a GitHub repository
 ```
 gh repo deploy-key delete <key-id> [flags]
 ```
+
+Output: default text.
 
 ### `gh repo deploy-key list`
 
@@ -2475,6 +2811,10 @@ Aliases: ls
 | `--jq` | -q | expression | Filter JSON output using a jq expression |
 | `--json` |  | fields | Output JSON with the specified fields |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
+
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (5): `createdAt`, `id`, `key`, `readOnly`, `title`
 
 ### `gh repo edit`
 
@@ -2512,6 +2852,8 @@ gh repo edit [<repository>] [flags]
 
 Arguments: A repository can be supplied as an argument in any of the following formats: - "OWNER/REPO" - by URL, e.g. "https://github.com/OWNER/REPO"
 
+Output: default text; `--template` supported.
+
 ### `gh repo fork`
 
 Create a fork of a repository
@@ -2528,6 +2870,8 @@ gh repo fork [<repository>] [-- <gitflags>...] [flags]
 | `--org` |  | string | Create the fork in an organization |
 | `--remote` |  | — | Add a git remote for the fork |
 | `--remote-name` |  | string | Specify the name for the new remote (default "origin") |
+
+Output: default text.
 
 ### `gh repo gitignore`
 
@@ -2549,6 +2893,8 @@ gh repo gitignore list [flags]
 
 Aliases: ls
 
+Output: default text.
+
 ### `gh repo gitignore view`
 
 View an available repository gitignore template
@@ -2556,6 +2902,8 @@ View an available repository gitignore template
 ```
 gh repo gitignore view <template> [flags]
 ```
+
+Output: default text.
 
 ### `gh repo license`
 
@@ -2577,6 +2925,8 @@ gh repo license list [flags]
 
 Aliases: ls
 
+Output: default text.
+
 ### `gh repo license view`
 
 View a specific repository license
@@ -2588,6 +2938,8 @@ gh repo license view {<license-key> | <spdx-id>} [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--web` | -w | — | Open https://choosealicense.com/ in the browser |
+
+Output: default text.
 
 ### `gh repo list`
 
@@ -2613,6 +2965,10 @@ Aliases: ls
 | `--topic` |  | strings | Filter by topic |
 | `--visibility` |  | string | Filter by repository visibility: {public\|private\|internal} |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (67): `archivedAt`, `assignableUsers`, `codeOfConduct`, `contactLinks`, `createdAt`, `defaultBranchRef`, `deleteBranchOnMerge`, `description`, `diskUsage`, `forkCount`, `fundingLinks`, `hasDiscussionsEnabled`, `hasIssuesEnabled`, `hasProjectsEnabled`, `hasWikiEnabled`, `homepageUrl`, `id`, `isArchived`, `isBlankIssuesEnabled`, `isEmpty`, `isFork`, `isInOrganization`, `isMirror`, `isPrivate`, `isSecurityPolicyEnabled`, `isTemplate`, `isUserConfigurationRepository`, `issueTemplates`, `issues`, `labels`, `languages`, `latestRelease`, `licenseInfo`, `mentionableUsers`, `mergeCommitAllowed`, `milestones`, `mirrorUrl`, `name`, `nameWithOwner`, `openGraphImageUrl`, `owner`, `parent`, `primaryLanguage`, `projects`, `projectsV2`, `pullRequestTemplates`, `pullRequests`, `pushedAt`, `rebaseMergeAllowed`, `repositoryTopics`, `securityPolicyUrl`, `squashMergeAllowed`, `sshUrl`, `stargazerCount`, `templateRepository`, `updatedAt`, `url`, `usesCustomOpenGraphImage`, `viewerCanAdminister`, `viewerDefaultCommitEmail`, `viewerDefaultMergeMethod`, `viewerHasStarred`, `viewerPermission`, `viewerPossibleCommitEmails`, `viewerSubscription`, `visibility`, `watchers`
+
 ### `gh repo rename`
 
 Rename a repository
@@ -2626,6 +2982,8 @@ gh repo rename [<new-name>] [flags]
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
 | `--yes` | -y | — | Skip the confirmation prompt |
 
+Output: default text.
+
 ### `gh repo set-default`
 
 Configure default repository for this directory
@@ -2638,6 +2996,8 @@ gh repo set-default [<repository>] [flags]
 |---|---|---|---|
 | `--unset` | -u | — | Unset the current default repository |
 | `--view` | -v | — | View the current default repository |
+
+Output: default text.
 
 ### `gh repo sync`
 
@@ -2653,6 +3013,8 @@ gh repo sync [<destination-repository>] [flags]
 | `--force` |  | — | Hard reset the branch of the destination repository to match the source repository |
 | `--source` | -s | string | Source repository |
 
+Output: default text.
+
 ### `gh repo unarchive`
 
 Unarchive a repository
@@ -2664,6 +3026,8 @@ gh repo unarchive [<repository>] [flags]
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--yes` | -y | — | Skip the confirmation prompt |
+
+Output: default text.
 
 ### `gh repo view`
 
@@ -2681,6 +3045,10 @@ gh repo view [<repository>] [flags]
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | Open a repository in the browser |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (67): `archivedAt`, `assignableUsers`, `codeOfConduct`, `contactLinks`, `createdAt`, `defaultBranchRef`, `deleteBranchOnMerge`, `description`, `diskUsage`, `forkCount`, `fundingLinks`, `hasDiscussionsEnabled`, `hasIssuesEnabled`, `hasProjectsEnabled`, `hasWikiEnabled`, `homepageUrl`, `id`, `isArchived`, `isBlankIssuesEnabled`, `isEmpty`, `isFork`, `isInOrganization`, `isMirror`, `isPrivate`, `isSecurityPolicyEnabled`, `isTemplate`, `isUserConfigurationRepository`, `issueTemplates`, `issues`, `labels`, `languages`, `latestRelease`, `licenseInfo`, `mentionableUsers`, `mergeCommitAllowed`, `milestones`, `mirrorUrl`, `name`, `nameWithOwner`, `openGraphImageUrl`, `owner`, `parent`, `primaryLanguage`, `projects`, `projectsV2`, `pullRequestTemplates`, `pullRequests`, `pushedAt`, `rebaseMergeAllowed`, `repositoryTopics`, `securityPolicyUrl`, `squashMergeAllowed`, `sshUrl`, `stargazerCount`, `templateRepository`, `updatedAt`, `url`, `usesCustomOpenGraphImage`, `viewerCanAdminister`, `viewerDefaultCommitEmail`, `viewerDefaultMergeMethod`, `viewerHasStarred`, `viewerPermission`, `viewerPossibleCommitEmails`, `viewerSubscription`, `visibility`, `watchers`
+
 ### `gh ruleset`
 
 View info about repo rulesets
@@ -2697,6 +3065,8 @@ Subcommands: check, list, view
 |---|---|---|---|
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
 
+Output: default text.
+
 ### `gh ruleset check`
 
 View rules that would apply to a given branch
@@ -2709,6 +3079,8 @@ gh ruleset check [<branch>] [flags]
 |---|---|---|---|
 | `--default` |  | — | Check rules on default branch |
 | `--web` | -w | — | Open the branch rules page in a web browser |
+
+Output: default text.
 
 ### `gh ruleset list`
 
@@ -2727,6 +3099,8 @@ Aliases: ls
 | `--parents` | -p | — | Whether to include rulesets configured at higher levels that also apply (default true) |
 | `--web` | -w | — | Open the list of rulesets in the web browser |
 
+Output: default text.
+
 ### `gh ruleset view`
 
 View information about a ruleset
@@ -2740,6 +3114,8 @@ gh ruleset view [<ruleset-id>] [flags]
 | `--org` | -o | string | Organization name if the provided ID is an organization-level ruleset |
 | `--parents` | -p | — | Whether to include rulesets configured at higher levels that also apply (default true) |
 | `--web` | -w | — | Open the ruleset in the browser |
+
+Output: default text.
 
 ### `gh run`
 
@@ -2755,6 +3131,8 @@ Subcommands: cancel, delete, download, list, rerun, view, watch
 |---|---|---|---|
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
 
+Output: default text.
+
 ### `gh run cancel`
 
 Cancel a workflow run
@@ -2767,6 +3145,8 @@ gh run cancel [<run-id>] [flags]
 |---|---|---|---|
 | `--force` |  | — | Force cancel a workflow run |
 
+Output: default text.
+
 ### `gh run delete`
 
 Delete a workflow run
@@ -2774,6 +3154,8 @@ Delete a workflow run
 ```
 gh run delete [<run-id>] [flags]
 ```
+
+Output: default text.
 
 ### `gh run download`
 
@@ -2788,6 +3170,8 @@ gh run download [<run-id>] [flags]
 | `--dir` | -D | string | The directory to download artifacts into (default ".") |
 | `--name` | -n | stringArray | Download artifacts that match any of the given names |
 | `--pattern` | -p | stringArray | Download artifacts that match a glob pattern |
+
+Output: default text.
 
 ### `gh run list`
 
@@ -2814,6 +3198,10 @@ Aliases: ls
 | `--user` | -u | string | Filter runs by user who triggered the run |
 | `--workflow` | -w | string | Filter runs by workflow |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (16): `attempt`, `conclusion`, `createdAt`, `databaseId`, `displayTitle`, `event`, `headBranch`, `headSha`, `name`, `number`, `startedAt`, `status`, `updatedAt`, `url`, `workflowDatabaseId`, `workflowName`
+
 ### `gh run rerun`
 
 Rerun a run
@@ -2827,6 +3215,8 @@ gh run rerun [<run-id>] [flags]
 | `--debug` | -d | — | Rerun with debug logging |
 | `--failed` |  | — | Rerun only failed jobs, including dependencies |
 | `--job` | -j | string | Rerun a specific job ID from a run, including dependencies |
+
+Output: default text.
 
 ### `gh run view`
 
@@ -2849,6 +3239,10 @@ gh run view [<run-id>] [flags]
 | `--verbose` | -v | — | Show job steps |
 | `--web` | -w | — | Open run in the browser |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (17): `attempt`, `conclusion`, `createdAt`, `databaseId`, `displayTitle`, `event`, `headBranch`, `headSha`, `jobs`, `name`, `number`, `startedAt`, `status`, `updatedAt`, `url`, `workflowDatabaseId`, `workflowName`
+
 ### `gh run watch`
 
 Watch a run until it completes, showing its progress
@@ -2862,6 +3256,8 @@ gh run watch <run-id> [flags]
 | `--compact` |  | — | Show only relevant/failed steps |
 | `--exit-status` |  | — | Exit with non-zero status if run fails |
 | `--interval` | -i | int | Refresh interval in seconds (default 3) |
+
+Output: default text.
 
 ### `gh search`
 
@@ -2896,6 +3292,10 @@ gh search code <query> [flags]
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--web` | -w | — | Open the search query in the web browser |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (5): `path`, `repository`, `sha`, `textMatches`, `url`
+
 ### `gh search commits`
 
 Search for commits
@@ -2928,6 +3328,10 @@ gh search commits [<query>] [flags]
 | `--tree` |  | string | Filter by tree hash |
 | `--visibility` |  | strings | Filter based on repository visibility: {public\|private\|internal} |
 | `--web` | -w | — | Open the search query in the web browser |
+
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (8): `author`, `commit`, `committer`, `id`, `parents`, `repository`, `sha`, `url`
 
 ### `gh search issues`
 
@@ -2975,6 +3379,10 @@ gh search issues [<query>] [flags]
 | `--updated` |  | date | Filter on last updated at date |
 | `--visibility` |  | strings | Filter based on repository visibility: {public\|private\|internal} |
 | `--web` | -w | — | Open the search query in the web browser |
+
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (17): `assignees`, `author`, `authorAssociation`, `body`, `closedAt`, `commentsCount`, `createdAt`, `id`, `isLocked`, `isPullRequest`, `labels`, `number`, `repository`, `state`, `title`, `updatedAt`, `url`
 
 ### `gh search prs`
 
@@ -3031,6 +3439,10 @@ gh search prs [<query>] [flags]
 | `--visibility` |  | strings | Filter based on repository visibility: {public\|private\|internal} |
 | `--web` | -w | — | Open the search query in the web browser |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (18): `assignees`, `author`, `authorAssociation`, `body`, `closedAt`, `commentsCount`, `createdAt`, `id`, `isDraft`, `isLocked`, `isPullRequest`, `labels`, `number`, `repository`, `state`, `title`, `updatedAt`, `url`
+
 ### `gh search repos`
 
 Search for repositories
@@ -3066,6 +3478,10 @@ gh search repos [<query>] [flags]
 | `--visibility` |  | strings | Filter based on visibility: {public\|private\|internal} |
 | `--web` | -w | — | Open the search query in the web browser |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (28): `createdAt`, `defaultBranch`, `description`, `forksCount`, `fullName`, `hasDownloads`, `hasIssues`, `hasPages`, `hasProjects`, `hasWiki`, `homepage`, `id`, `isArchived`, `isDisabled`, `isFork`, `isPrivate`, `language`, `license`, `name`, `openIssuesCount`, `owner`, `pushedAt`, `size`, `stargazersCount`, `updatedAt`, `url`, `visibility`, `watchersCount`
+
 ### `gh secret`
 
 Manage GitHub secrets
@@ -3079,6 +3495,8 @@ Subcommands: delete, list, set
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
+
+Output: default text.
 
 ### `gh secret delete`
 
@@ -3096,6 +3514,8 @@ Aliases: remove
 | `--env` | -e | string | Delete a secret for an environment |
 | `--org` | -o | string | Delete a secret for an organization |
 | `--user` | -u | — | Delete a secret for your user |
+
+Output: default text.
 
 ### `gh secret list`
 
@@ -3117,6 +3537,10 @@ Aliases: ls
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 | `--user` | -u | — | List a secret for your user |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (5): `name`, `numSelectedRepos`, `selectedReposURL`, `updatedAt`, `visibility`
+
 ### `gh secret set`
 
 Create or update secrets
@@ -3137,6 +3561,8 @@ gh secret set <secret-name> [flags]
 | `--repos` | -r | repositories | List of repositories that can access an organization or user secret |
 | `--user` | -u | — | Set a secret for your user |
 | `--visibility` | -v | string | Set visibility for an organization secret: {all\|private\|selected} (default "private") |
+
+Output: default text.
 
 ### `gh skill`
 
@@ -3171,6 +3597,8 @@ Aliases: add
 | `--scope` |  | string | Installation scope: {project\|user} (default "project") |
 | `--upstream` |  | — | Install from the upstream source when a re-published skill is detected |
 
+Output: default text.
+
 ### `gh skill preview`
 
 Preview a skill from a GitHub repository (preview)
@@ -3185,6 +3613,8 @@ Aliases: show
 |---|---|---|---|
 | `--allow-hidden-dirs` |  | — | Include skills in hidden directories (e.g. .claude/skills/, .agents/skills/) |
 
+Output: default text.
+
 ### `gh skill publish`
 
 Validate and publish skills to a GitHub repository (preview)
@@ -3198,6 +3628,8 @@ gh skill publish [<directory>] [flags]
 | `--dry-run` |  | — | Validate without publishing |
 | `--fix` |  | — | Auto-fix issues where possible without publishing (e.g. strip install metadata) |
 | `--tag` |  | string | Version tag for the release (e.g. v1.0.0) |
+
+Output: default text.
 
 ### `gh skill search`
 
@@ -3216,6 +3648,10 @@ gh skill search <query> [flags]
 | `--page` |  | int | Page number of results to fetch (default 1) |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (6): `description`, `namespace`, `path`, `repo`, `skillName`, `stars`
+
 ### `gh skill update`
 
 Update installed skills to their latest versions (preview)
@@ -3231,6 +3667,8 @@ gh skill update [<skill>...] [flags]
 | `--dry-run` |  | — | Report available updates without modifying files |
 | `--force` |  | — | Re-download even if already up to date |
 | `--unpin` |  | — | Clear pinned version and include pinned skills in update |
+
+Output: default text.
 
 ### `gh ssh-key`
 
@@ -3255,6 +3693,8 @@ gh ssh-key add [<key-file>] [flags]
 | `--title` | -t | string | Title for the new key |
 | `--type` |  | string | Type of the ssh key: {authentication\|signing} (default "authentication") |
 
+Output: default text.
+
 ### `gh ssh-key delete`
 
 Delete an SSH key from your GitHub account
@@ -3267,6 +3707,8 @@ gh ssh-key delete <id> [flags]
 |---|---|---|---|
 | `--yes` | -y | — | Skip the confirmation prompt |
 
+Output: default text.
+
 ### `gh ssh-key list`
 
 Lists SSH keys in your GitHub account
@@ -3276,6 +3718,8 @@ gh ssh-key list [flags]
 ```
 
 Aliases: ls
+
+Output: default text.
 
 ### `gh status`
 
@@ -3290,6 +3734,8 @@ gh status [flags]
 | `--exclude` | -e | strings | Comma separated list of repos to exclude in owner/name format |
 | `--org` | -o | string | Report status within an organization |
 
+Output: default text.
+
 ### `gh variable`
 
 Manage GitHub Actions variables
@@ -3303,6 +3749,8 @@ Subcommands: delete, get, list, set
 | Flag | Short | Value | Description |
 |---|---|---|---|
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
+
+Output: default text.
 
 ### `gh variable delete`
 
@@ -3319,6 +3767,8 @@ Aliases: remove
 | `--env` | -e | string | Delete a variable for an environment |
 | `--org` | -o | string | Delete a variable for an organization |
 
+Output: default text.
+
 ### `gh variable get`
 
 Get variables
@@ -3334,6 +3784,10 @@ gh variable get <variable-name> [flags]
 | `--json` |  | fields | Output JSON with the specified fields |
 | `--org` | -o | string | Get a variable for an organization |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
+
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (7): `createdAt`, `name`, `numSelectedRepos`, `selectedReposURL`, `updatedAt`, `value`, `visibility`
 
 ### `gh variable list`
 
@@ -3353,6 +3807,10 @@ Aliases: ls
 | `--org` | -o | string | List variables for an organization |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (7): `createdAt`, `name`, `numSelectedRepos`, `selectedReposURL`, `updatedAt`, `value`, `visibility`
+
 ### `gh variable set`
 
 Create or update variables
@@ -3370,6 +3828,8 @@ gh variable set <variable-name> [flags]
 | `--repos` | -r | repositories | List of repositories that can access an organization variable |
 | `--visibility` | -v | string | Set visibility for an organization variable: {all\|private\|selected} (default "private") |
 
+Output: default text.
+
 ### `gh workflow`
 
 View details about GitHub Actions workflows
@@ -3384,6 +3844,8 @@ Subcommands: disable, enable, list, run, view
 |---|---|---|---|
 | `--repo` | -R | [HOST/]OWNER/REPO | Select another repository using the [HOST/]OWNER/REPO format |
 
+Output: default text.
+
 ### `gh workflow disable`
 
 Disable a workflow
@@ -3392,6 +3854,8 @@ Disable a workflow
 gh workflow disable [<workflow-id> | <workflow-name>] [flags]
 ```
 
+Output: default text.
+
 ### `gh workflow enable`
 
 Enable a workflow
@@ -3399,6 +3863,8 @@ Enable a workflow
 ```
 gh workflow enable [<workflow-id> | <workflow-name>] [flags]
 ```
+
+Output: default text.
 
 ### `gh workflow list`
 
@@ -3418,6 +3884,10 @@ Aliases: ls
 | `--limit` | -L | int | Maximum number of workflows to fetch (default 50) |
 | `--template` | -t | string | Format JSON output using a Go template; see "gh help formatting" |
 
+Output: default text; `--json` supported, `--jq`, `--template`.
+
+JSON fields (4): `id`, `name`, `path`, `state`
+
 ### `gh workflow run`
 
 Run a workflow by creating a workflow_dispatch event
@@ -3433,6 +3903,8 @@ gh workflow run [<workflow-id> | <workflow-name>] [flags]
 | `--raw-field` | -f | key=value | Add a string parameter in key=value format |
 | `--ref` | -r | string | Branch or tag name which contains the version of the workflow file you'd like to run |
 
+Output: default text; `--json` supported.
+
 ### `gh workflow view`
 
 View the summary of a workflow
@@ -3446,4 +3918,6 @@ gh workflow view [<workflow-id> | <workflow-name> | <filename>] [flags]
 | `--ref` | -r | string | The branch or tag name which contains the version of the workflow file you'd like to view |
 | `--web` | -w | — | Open workflow in the browser |
 | `--yaml` | -y | — | View the workflow yaml file |
+
+Output: default text.
 
