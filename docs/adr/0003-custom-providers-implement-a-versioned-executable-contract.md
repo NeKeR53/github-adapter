@@ -1,0 +1,3 @@
+# Let custom provider executables implement a versioned gh compatibility contract
+
+The project publishes a versioned Compatibility Contract covering the GitHub CLI command surface and observable process behavior. A Custom Provider points to a Provider Adapter executable, and its declarer guarantees that executable's compliance; this keeps `ga` extensible without embedding every provider while making compatibility expectations inspectable and testable. The Compatibility CLI launches that executable with the original arguments, working directory, environment, standard streams, and signals, then preserves its output and exit status without adding a second protocol or transforming results.

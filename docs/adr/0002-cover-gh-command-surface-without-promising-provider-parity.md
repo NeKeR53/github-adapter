@@ -1,0 +1,3 @@
+# Cover the gh command surface without promising provider parity
+
+For non-GitHub providers, the Compatibility CLI accepts the complete `gh` Command Surface and translates supported operations through the provider's native CLI or API. When the Active Provider lacks the requested capability, it returns an explicit stable Unsupported Capability failure; Git providers differ structurally, so claiming universal feature parity would require incorrect simulation or hidden GitHub fallback. Every command and subcommand must appear in each official adapter's exhaustive compatibility matrix as supported, partial with explicit boundaries, or unsupported, and CI rejects unclassified command-surface changes.

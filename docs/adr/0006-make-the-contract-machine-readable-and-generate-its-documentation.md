@@ -1,0 +1,3 @@
+# Make the contract machine-readable and generate its documentation
+
+Each versioned Compatibility Contract has a normative machine-readable manifest plus conformance fixtures, while its complete human-readable command reference is generated into the repository. A handwritten document alone would drift from executable tests, and a manifest alone would not satisfy the need for an inspectable provider-authoring reference; custom adapters can therefore target one source that both people and tooling can verify. Conformance is exact for observable channels, formats, types, structures, and exit behavior, while scenario-dependent values such as identifiers, titles, dates, and URLs are validated as typed variables or patterns instead of impossible universal byte strings.

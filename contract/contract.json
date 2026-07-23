@@ -1,0 +1,28 @@
+{
+  "contractVersion": "1.0.0",
+  "pinnedGhVersion": "2.92.0",
+  "description": "Machine-readable Compatibility Contract for ga. Pins one gh version (ADR-0004) derived from the real gh binary (ADR-0017). Provider adapters implement this contract (ADR-0003/0006).",
+  "processBehavior": {
+    "preservesArgs": true,
+    "preservesEnv": true,
+    "preservesStdStreams": true,
+    "preservesSignals": true,
+    "preservesExitStatus": true
+  },
+  "exitStatuses": {
+    "unsupportedCapability": 3
+  },
+  "providers": {
+    "github": {
+      "mode": "passthrough",
+      "note": "Transparent delegation to the native gh (ADR-0001)."
+    },
+    "gitlab": {
+      "mode": "adapter",
+      "executable": "ga-provider-gitlab",
+      "backingCli": "glab",
+      "minBackingCliVersion": "1.40.0",
+      "matrix": "docs/generated/gitlab-compatibility-matrix.md"
+    }
+  }
+}

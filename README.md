@@ -1,0 +1,88 @@
+# GitHub Adapter (`ga`)
+
+GitHub Adapter lets clients that expect GitHub CLI semantics operate
+repositories hosted by different Git providers. Codex (and any `gh` client)
+keeps calling `gh`; `ga` routes each call to the **Active Provider** for the
+current repository.
+
+- **GitHub** is a transparent pass-through to the real installed `gh`
+  (ADR-0001).
+- **GitLab** is served by the official `ga-provider-gitlab` adapter, which
+  drives the native `glab` CLI (ADR-0005/0014).
+- **Custom Providers** point at a user-declared adapter executable that
+  implements the versioned Compatibility Contract (ADR-0003).
+
+See `CONTEXT.md` for the domain language and `docs/adr` for the design
+decisions this v1 implements.
+
+## How it works
+
+`ga setup` installs a `gh` shim into a dedicated per-user directory and asks you
+to prepend that directory to `PATH` (ADR-0010). The shim intercepts `gh`
+invocations and routes them:
+
+```
+gh <args>
+  └─ shim → Active Provider
+        ├─ github  → next real gh on PATH (outside the shim dir)
+        └─ gitlab  → ga-provider-gitlab → glab
+```
+
+Provider selection has two layers:
+
+- **Repository Selection** (`ga use <provider>`) is stored in the repo's local
+  `.git/config` and never committed (ADR-0007).
+- **Global Default** (`ga default <provider>`) is stored in per-user config and
+  used when a repo has no selection.
+
+## Quick start
+
+```sh
+make build
+bin/ga setup                     # install the gh shim
+export PATH="$HOME/Library/Application Support/ga/shim:$PATH"   # macOS
+bin/ga default github            # or: gitlab
+cd some-repo && bin/ga use gitlab
+gh pr list                       # routed to glab
+bin/ga doctor                    # verify shim + PATH order + availability
+```
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `ga use <provider>` | Set the Repository Selection (local `.git/config`) |
+| `ga default [provider]` | Show or set the Global Default |
+| `ga provider` | Show the Active Provider and where it resolved from |
+| `ga providers` | List built-in and Custom Providers with availability |
+| `ga custom add <name> <exe>` | Declare a Custom Provider |
+| `ga custom remove <name>` | Remove a Custom Provider |
+| `ga setup` / `ga uninstall` | Install / remove the `gh` shim |
+| `ga doctor` | Diagnose shim, PATH order, and provider availability |
+| `ga version` | Print `ga` and the pinned `gh` contract version |
+
+## Compatibility Contract
+
+`ga` pins exactly one `gh` version per release (ADR-0004), derived from the real
+`gh 2.92.0` binary (ADR-0017). The machine-readable contract lives in
+`contract/contract.json` (ADR-0006). The GitLab adapter classifies the entire
+`gh` command surface as supported, partial, or unsupported; unsupported requests
+return a stable Unsupported Capability failure with exit status 3 (ADR-0002).
+The human-readable matrix is generated with `make docs` into
+`docs/generated/gitlab-compatibility-matrix.md`.
+
+Credentials are never reinterpreted across providers: GitHub tokens are stripped
+before invoking the GitLab adapter, which relies on `glab` for auth
+(ADR-0013/0014).
+
+## Development
+
+```sh
+make test    # deterministic, offline (ADR-0015)
+make vet
+make cross   # macOS + Windows build smoke (ADR-0008)
+make docs    # regenerate the compatibility matrix
+```
+
+Linux is outside v1 scope (ADR-0008). Live provider tests against real GitLab
+sandboxes are kept separate from deterministic CI (ADR-0015).
