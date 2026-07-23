@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"strings"
 
 	"github.com/alexandre/githubadapter/internal/config"
 	"github.com/alexandre/githubadapter/internal/provider"
@@ -14,6 +15,30 @@ import (
 // lookExec resolves an executable on PATH; a thin wrapper so tests can stub it.
 var lookExec = func(name string) (string, error) {
 	return exec.LookPath(name)
+}
+
+// runAdapterDoctor invokes an adapter's optional `--ga-doctor` self-check and
+// forwards its report. Adapters that do not implement it (non-zero exit or
+// error) are treated as healthy so the check stays optional for custom
+// providers. Returns true when the adapter reports healthy.
+func runAdapterDoctor(executable string, s Streams) bool {
+	path, err := lookExec(executable)
+	if err != nil {
+		return true
+	}
+	cmd := exec.Command(path, "--ga-doctor")
+	out, err := cmd.CombinedOutput()
+	if len(out) > 0 {
+		for _, line := range strings.Split(strings.TrimRight(string(out), "\n"), "\n") {
+			fmt.Fprintf(s.Stdout, "  %s\n", line)
+		}
+	}
+	if err != nil {
+		if _, ok := err.(*exec.ExitError); ok {
+			return false
+		}
+	}
+	return true
 }
 
 // gaBinaryPath returns the path of the currently running ga executable, used as
@@ -116,6 +141,11 @@ func cmdDoctor(args []string, s Streams) int {
 				ok = false
 			} else {
 				fmt.Fprintf(s.Stdout, "  [ok] adapter %q available\n", active.Executable)
+				// Ask the adapter to self-report dependency health (e.g. the
+				// GitLab adapter checks its minimum glab version, ADR-0014).
+				if !runAdapterDoctor(active.Executable, s) {
+					ok = false
+				}
 			}
 		}
 	} else {

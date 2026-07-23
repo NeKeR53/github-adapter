@@ -6,44 +6,205 @@ Contract version 1.0.0 · pinned gh 2.92.0 · backing CLI glab (ADR-0014).
 
 | gh command | Support | Notes |
 |---|---|---|
-| `repo view` | supported | — |
-| `repo clone` | supported | — |
-| `repo create` | supported | — |
-| `repo list` | supported | — |
-| `repo fork` | supported | — |
-| `repo delete` | supported | — |
-| `repo archive` | supported | — |
-| `pr create` | supported | — |
-| `pr view` | supported | — |
-| `pr list` | supported | — |
-| `pr checkout` | supported | — |
-| `pr merge` | supported | — |
-| `pr close` | supported | — |
-| `pr reopen` | supported | — |
-| `pr diff` | supported | — |
-| `pr ready` | partial | maps to marking the merge request ready; draft toggling only |
-| `pr review` | partial | approve/comment map to glab mr approve/note; request-changes is unsupported |
-| `pr checks` | supported | — |
-| `pr status` | partial | current-branch and authored MRs only |
-| `issue create` | supported | — |
-| `issue view` | supported | — |
-| `issue list` | supported | — |
-| `issue close` | supported | — |
-| `issue reopen` | supported | — |
-| `issue comment` | supported | — |
-| `issue status` | partial | current-user assigned/authored issues only |
-| `release create` | supported | — |
-| `release list` | supported | — |
-| `release view` | supported | — |
-| `run list` | partial | maps to GitLab CI pipelines via glab ci list |
-| `run view` | partial | maps to glab ci view |
-| `auth status` | supported | — |
-| `auth login` | partial | delegated to glab auth login; GitHub-specific flags rejected |
-| `auth token` | supported | — |
-| `config get` | supported | — |
-| `config set` | supported | — |
-| `api` | partial | only endpoints listed in the matrix are translated (ADR-0012) |
+| `agent-task create` | unsupported | GitHub agent tasks are GitHub-specific |
+| `agent-task list` | unsupported | GitHub agent tasks are GitHub-specific |
+| `agent-task view` | unsupported | GitHub agent tasks are GitHub-specific |
+| `alias delete` | unsupported | gh aliases are stored in GitHub CLI config |
+| `alias import` | unsupported | gh aliases are stored in GitHub CLI config |
+| `alias list` | unsupported | gh aliases are stored in GitHub CLI config |
+| `alias set` | unsupported | gh aliases are stored in GitHub CLI config |
+| `api` | partial | only endpoints in the matrix are translated (ADR-0012) |
+| `attestation download` | unsupported | GitHub artifact attestations are GitHub-specific |
+| `attestation trusted-root` | unsupported | GitHub artifact attestations are GitHub-specific |
+| `attestation verify` | unsupported | GitHub artifact attestations are GitHub-specific |
+| `auth login` | partial | delegated to glab auth; GitHub-specific flags rejected (ADR-0013) |
+| `auth logout` | partial | delegated to glab auth; GitHub-specific flags rejected (ADR-0013) |
+| `auth refresh` | partial | delegated to glab auth; GitHub-specific flags rejected (ADR-0013) |
+| `auth setup-git` | partial | delegated to glab auth; GitHub-specific flags rejected (ADR-0013) |
+| `auth status` | supported | maps to glab auth status |
+| `auth switch` | partial | delegated to glab auth; GitHub-specific flags rejected (ADR-0013) |
+| `auth token` | supported | maps to glab auth token |
+| `browse` | unsupported | gh browse targets github.com URLs |
+| `cache` | unsupported | GitHub Actions caches are GitHub-specific |
+| `cache delete` | unsupported | GitHub Actions caches are GitHub-specific |
+| `cache list` | unsupported | GitHub Actions caches are GitHub-specific |
+| `co` | supported | alias for pr checkout -> glab mr checkout |
+| `codespace code` | unsupported | no GitLab equivalent |
+| `codespace cp` | unsupported | no GitLab equivalent |
+| `codespace create` | unsupported | no GitLab equivalent |
+| `codespace delete` | unsupported | no GitLab equivalent |
+| `codespace edit` | unsupported | no GitLab equivalent |
+| `codespace jupyter` | unsupported | no GitLab equivalent |
+| `codespace list` | unsupported | no GitLab equivalent |
+| `codespace logs` | unsupported | no GitLab equivalent |
+| `codespace ports` | unsupported | no GitLab equivalent |
+| `codespace ports forward` | unsupported | no GitLab equivalent |
+| `codespace ports visibility` | unsupported | no GitLab equivalent |
+| `codespace rebuild` | unsupported | no GitLab equivalent |
+| `codespace ssh` | unsupported | no GitLab equivalent |
+| `codespace stop` | unsupported | no GitLab equivalent |
+| `codespace view` | unsupported | no GitLab equivalent |
+| `completion` | unsupported | shell completion is generated for gh, not glab |
+| `config clear-cache` | supported | gh-compatible config stored by the adapter (ADR-0016) |
+| `config get` | supported | gh-compatible config stored by the adapter (ADR-0016) |
+| `config list` | supported | gh-compatible config stored by the adapter (ADR-0016) |
+| `config set` | supported | gh-compatible config stored by the adapter (ADR-0016) |
+| `copilot` | unsupported | GitHub Copilot CLI is GitHub-specific |
+| `extension browse` | unsupported | gh extensions are GitHub-specific |
+| `extension create` | unsupported | gh extensions are GitHub-specific |
+| `extension exec` | unsupported | gh extensions are GitHub-specific |
+| `extension install` | unsupported | gh extensions are GitHub-specific |
+| `extension list` | unsupported | gh extensions are GitHub-specific |
+| `extension remove` | unsupported | gh extensions are GitHub-specific |
+| `extension search` | unsupported | gh extensions are GitHub-specific |
+| `extension upgrade` | unsupported | gh extensions are GitHub-specific |
+| `gist clone` | unsupported | GitLab snippets differ structurally from gists |
 | `gist create` | unsupported | GitLab snippets differ structurally from gists |
+| `gist delete` | unsupported | GitLab snippets differ structurally from gists |
+| `gist edit` | unsupported | GitLab snippets differ structurally from gists |
 | `gist list` | unsupported | GitLab snippets differ structurally from gists |
-| `codespace` | unsupported | no GitLab equivalent |
-| `extension` | unsupported | gh extensions are GitHub-specific |
+| `gist rename` | unsupported | GitLab snippets differ structurally from gists |
+| `gist view` | unsupported | GitLab snippets differ structurally from gists |
+| `gpg-key add` | unsupported | account GPG key management is not exposed by glab |
+| `gpg-key delete` | unsupported | account GPG key management is not exposed by glab |
+| `gpg-key list` | unsupported | account GPG key management is not exposed by glab |
+| `issue` | supported | maps to glab issue |
+| `issue close` | supported | maps to glab issue |
+| `issue comment` | supported | maps to glab issue note |
+| `issue create` | supported | maps to glab issue |
+| `issue delete` | supported | maps to glab issue |
+| `issue develop` | unsupported | gh issue develop branches are GitHub-specific |
+| `issue edit` | supported | maps to glab issue |
+| `issue list` | supported | maps to glab issue |
+| `issue lock` | unsupported | glab has no issue conversation lock |
+| `issue pin` | unsupported | glab does not expose issue pinning |
+| `issue reopen` | supported | maps to glab issue |
+| `issue status` | partial | current-user assigned/authored issues only |
+| `issue transfer` | unsupported | glab does not expose issue transfer |
+| `issue unlock` | unsupported | glab has no issue conversation lock |
+| `issue unpin` | unsupported | glab does not expose issue pinning |
+| `issue view` | supported | maps to glab issue |
+| `label` | supported | maps to glab label |
+| `label clone` | unsupported | glab label has no clone command |
+| `label create` | supported | maps to glab label |
+| `label delete` | supported | maps to glab label |
+| `label edit` | unsupported | glab label has no edit command |
+| `label list` | supported | maps to glab label |
+| `licenses` | unsupported | gh license templates are GitHub-specific |
+| `org list` | unsupported | GitHub organizations differ from GitLab groups |
+| `pr` | supported | maps to GitLab merge requests via glab mr |
+| `pr checkout` | supported | maps to GitLab merge requests via glab mr |
+| `pr checks` | supported | maps to GitLab merge requests via glab mr |
+| `pr close` | supported | maps to GitLab merge requests via glab mr |
+| `pr comment` | supported | maps to GitLab merge requests via glab mr |
+| `pr create` | supported | maps to GitLab merge requests via glab mr |
+| `pr diff` | supported | maps to GitLab merge requests via glab mr |
+| `pr edit` | supported | maps to GitLab merge requests via glab mr |
+| `pr list` | supported | maps to GitLab merge requests via glab mr |
+| `pr lock` | unsupported | glab has no merge request conversation lock |
+| `pr merge` | supported | maps to GitLab merge requests via glab mr |
+| `pr ready` | partial | maps to glab mr update --ready; draft toggling only |
+| `pr reopen` | supported | maps to GitLab merge requests via glab mr |
+| `pr revert` | unsupported | glab has no merge request revert command |
+| `pr review` | partial | approve/comment map to glab mr approve/note; request-changes is unsupported |
+| `pr status` | partial | current-branch and authored MRs only |
+| `pr unlock` | unsupported | glab has no merge request conversation lock |
+| `pr update-branch` | partial | maps to glab mr rebase |
+| `pr view` | supported | maps to GitLab merge requests via glab mr |
+| `preview prompter` | unsupported | gh preview features are GitHub-specific |
+| `project close` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project copy` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project create` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project delete` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project edit` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project field-create` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project field-delete` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project field-list` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project item-add` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project item-archive` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project item-create` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project item-delete` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project item-edit` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project item-list` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project link` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project list` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project mark-template` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project unlink` | unsupported | GitHub Projects differ structurally from GitLab |
+| `project view` | unsupported | GitHub Projects differ structurally from GitLab |
+| `release` | supported | maps to glab release |
+| `release create` | supported | maps to glab release |
+| `release delete` | supported | maps to glab release |
+| `release delete-asset` | unsupported | glab release has no delete-asset command |
+| `release download` | supported | maps to glab release |
+| `release edit` | unsupported | glab release has no edit command |
+| `release list` | supported | maps to glab release |
+| `release upload` | supported | maps to glab release |
+| `release verify` | unsupported | GitHub attestation verification is GitHub-specific |
+| `release verify-asset` | unsupported | GitHub attestation verification is GitHub-specific |
+| `release view` | supported | maps to glab release |
+| `repo archive` | supported | maps to glab repo |
+| `repo autolink` | unsupported | GitHub autolinks are GitHub-specific |
+| `repo autolink create` | unsupported | GitHub autolinks are GitHub-specific |
+| `repo autolink delete` | unsupported | GitHub autolinks are GitHub-specific |
+| `repo autolink list` | unsupported | GitHub autolinks are GitHub-specific |
+| `repo autolink view` | unsupported | GitHub autolinks are GitHub-specific |
+| `repo clone` | supported | maps to glab repo |
+| `repo create` | supported | maps to glab repo |
+| `repo delete` | supported | maps to glab repo |
+| `repo deploy-key` | unsupported | glab does not manage deploy keys |
+| `repo deploy-key add` | unsupported | glab does not manage deploy keys |
+| `repo deploy-key delete` | unsupported | glab does not manage deploy keys |
+| `repo deploy-key list` | unsupported | glab does not manage deploy keys |
+| `repo edit` | partial | only fields exposed by glab repo edit |
+| `repo fork` | supported | maps to glab repo |
+| `repo gitignore list` | unsupported | gh gitignore templates are GitHub-specific |
+| `repo gitignore view` | unsupported | gh gitignore templates are GitHub-specific |
+| `repo license list` | unsupported | gh license templates are GitHub-specific |
+| `repo license view` | unsupported | gh license templates are GitHub-specific |
+| `repo list` | supported | maps to glab repo |
+| `repo rename` | unsupported | glab repo has no rename command |
+| `repo set-default` | partial | sets the default glab remote |
+| `repo sync` | supported | — |
+| `repo unarchive` | unsupported | glab repo has no unarchive command |
+| `repo view` | supported | maps to glab repo |
+| `ruleset` | unsupported | GitHub rulesets are GitHub-specific |
+| `ruleset check` | unsupported | GitHub rulesets are GitHub-specific |
+| `ruleset list` | unsupported | GitHub rulesets are GitHub-specific |
+| `ruleset view` | unsupported | GitHub rulesets are GitHub-specific |
+| `run` | partial | maps to GitLab CI pipelines via glab ci |
+| `run cancel` | partial | maps to GitLab CI pipelines via glab ci |
+| `run delete` | partial | maps to GitLab CI pipelines via glab ci |
+| `run download` | partial | maps to GitLab CI pipelines via glab ci |
+| `run list` | partial | maps to GitLab CI pipelines via glab ci |
+| `run rerun` | partial | maps to GitLab CI pipelines via glab ci |
+| `run view` | partial | maps to GitLab CI pipelines via glab ci |
+| `run watch` | partial | maps to GitLab CI pipelines via glab ci |
+| `search code` | unsupported | gh unified search has no glab equivalent |
+| `search commits` | unsupported | gh unified search has no glab equivalent |
+| `search issues` | unsupported | gh unified search has no glab equivalent |
+| `search prs` | unsupported | gh unified search has no glab equivalent |
+| `search repos` | unsupported | gh unified search has no glab equivalent |
+| `secret` | unsupported | GitHub secrets differ from GitLab CI variables |
+| `secret delete` | unsupported | GitHub secrets differ from GitLab CI variables |
+| `secret list` | unsupported | GitHub secrets differ from GitLab CI variables |
+| `secret set` | unsupported | GitHub secrets differ from GitLab CI variables |
+| `skill install` | unsupported | gh agent skills are GitHub-specific |
+| `skill preview` | unsupported | gh agent skills are GitHub-specific |
+| `skill publish` | unsupported | gh agent skills are GitHub-specific |
+| `skill search` | unsupported | gh agent skills are GitHub-specific |
+| `skill update` | unsupported | gh agent skills are GitHub-specific |
+| `ssh-key add` | unsupported | account SSH key management is not exposed by glab |
+| `ssh-key delete` | unsupported | account SSH key management is not exposed by glab |
+| `ssh-key list` | unsupported | account SSH key management is not exposed by glab |
+| `status` | unsupported | cross-repo GitHub status has no GitLab equivalent |
+| `variable` | supported | maps to glab variable |
+| `variable delete` | supported | maps to glab variable |
+| `variable get` | supported | maps to glab variable |
+| `variable list` | supported | maps to glab variable |
+| `variable set` | supported | maps to glab variable |
+| `workflow` | partial | maps to GitLab CI configuration via glab ci |
+| `workflow disable` | partial | maps to GitLab CI configuration via glab ci |
+| `workflow enable` | partial | maps to GitLab CI configuration via glab ci |
+| `workflow list` | partial | maps to GitLab CI configuration via glab ci |
+| `workflow run` | partial | maps to GitLab CI configuration via glab ci |
+| `workflow view` | partial | maps to GitLab CI configuration via glab ci |

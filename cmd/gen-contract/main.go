@@ -55,6 +55,12 @@ func run() error {
 	if err := ghcontract.WriteFile(c, out); err != nil {
 		return err
 	}
+	// Keep the adapter's embedded copy in sync to avoid drift (see the GitLab
+	// adapter embed test).
+	embedded := filepath.Join("internal", "adapter", "gitlab", "contract", "gh-contract.json")
+	if err := ghcontract.WriteFile(c, embedded); err != nil {
+		return err
+	}
 	fmt.Printf("wrote %s: %d commands, %d global flags, %d env vars (gh %s)\n",
 		out, len(c.Commands), len(c.GlobalFlags), len(c.Environment), c.GhVersion)
 	return nil

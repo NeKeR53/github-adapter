@@ -55,6 +55,16 @@ func Translate(args []string) (*Plan, error) {
 	if len(args) == 0 {
 		return nil, &UnsupportedError{Command: "", Reason: "no command given"}
 	}
+	// `gh api <endpoint>` takes the endpoint as a positional; classify on the
+	// "api" family and let mapAPI enforce the endpoint allowlist (ADR-0012).
+	if args[0] == "api" {
+		entry, _ := lookup("api")
+		glabArgs, err := mapAPI(args[1:])
+		if err != nil {
+			return nil, err
+		}
+		return &Plan{GlabArgs: glabArgs, Entry: entry}, nil
+	}
 	path, rest := commandPath(args)
 	entry, ok := lookup(path)
 	if !ok {
@@ -77,6 +87,9 @@ func mapCommand(command string, rest []string) ([]string, error) {
 	switch {
 	case strings.HasPrefix(command, "pr "):
 		return mapPR(strings.TrimPrefix(command, "pr "), rest)
+	case command == "co":
+		// gh alias for "pr checkout" -> glab mr checkout.
+		return append([]string{"mr", "checkout"}, translateFlags(rest, prFlags)...), nil
 	case strings.HasPrefix(command, "issue "):
 		return append([]string{"issue", verb(command, "issue ")}, translateFlags(rest, issueFlags)...), nil
 	case strings.HasPrefix(command, "repo "):
@@ -89,8 +102,6 @@ func mapCommand(command string, rest []string) ([]string, error) {
 		return append([]string{"auth", verb(command, "auth ")}, rest...), nil
 	case strings.HasPrefix(command, "config "):
 		return append([]string{"config", verb(command, "config ")}, rest...), nil
-	case command == "api":
-		return append([]string{"api"}, rest...), nil
 	default:
 		return nil, &UnsupportedError{Command: command, Reason: "no glab mapping"}
 	}

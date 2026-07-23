@@ -89,7 +89,7 @@ func TestScrubGitHubTokens(t *testing.T) {
 // TestMatrixExhaustiveNoteForPartialAndUnsupported enforces that Partial and
 // Unsupported entries document their boundary/reason (ADR-0002).
 func TestMatrixEntriesDocumented(t *testing.T) {
-	for _, e := range Matrix {
+	for _, e := range Matrix() {
 		if (e.Support == Partial || e.Support == Unsupported) && e.Note == "" {
 			t.Errorf("entry %q is %s but has no note", e.Command, e.Support)
 		}

@@ -38,7 +38,7 @@ func genMatrix() error {
 	fmt.Fprintf(&b, "Contract version %s · pinned gh %s · backing CLI glab (ADR-0014).\n\n",
 		contract.GAVersion, contract.PinnedGhVersion)
 	fmt.Fprintf(&b, "| gh command | Support | Notes |\n|---|---|---|\n")
-	for _, e := range gitlab.Matrix {
+	for _, e := range gitlab.Matrix() {
 		note := e.Note
 		if note == "" {
 			note = "—"

@@ -49,6 +49,11 @@ func Run(args []string, io IO) int {
 		printMatrix(io.Stdout)
 		return 0
 	}
+	// The adapter self-reports its dependency health (ADR-0014), used by
+	// `ga doctor` and adapter authors.
+	if len(args) > 0 && args[0] == "--ga-doctor" {
+		return doctor(io)
+	}
 	plan, err := Translate(args)
 	if err != nil {
 		var unsup *UnsupportedError
@@ -62,6 +67,11 @@ func Run(args []string, io IO) int {
 	glabPath, err := exec.LookPath(GlabExecutable)
 	if err != nil {
 		fmt.Fprintf(io.Stderr, "ga-provider-gitlab: required executable %q not found on PATH\n", GlabExecutable)
+		return 1
+	}
+	// Enforce the minimum glab version the mapped commands require (ADR-0014).
+	if err := CheckGlabVersion(glabPath); err != nil {
+		fmt.Fprintf(io.Stderr, "ga-provider-gitlab: %v\n", err)
 		return 1
 	}
 	cmd := exec.Command(glabPath, plan.GlabArgs...)

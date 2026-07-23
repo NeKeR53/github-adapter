@@ -102,6 +102,20 @@ command surface as supported, partial, or unsupported; unsupported requests
 return a stable Unsupported Capability failure with exit status 3 (ADR-0002),
 and a test asserts every matrix entry names a real command in the contract.
 
+The classification is **exhaustive**: a test asserts every one of the 202 leaf
+commands in the pinned contract resolves to a support level, so no
+command-surface entry is left unclassified (ADR-0002). Family-level defaults
+plus per-command overrides drive it, and the adapter can print its full matrix
+with `ga-provider-gitlab --ga-matrix`.
+
+### gh api and glab version
+
+`gh api` translates only the REST endpoints in the adapter's documented
+allowlist; unknown REST endpoints and any GraphQL operation return Unsupported
+Capability rather than being forwarded as native GitLab calls (ADR-0012). The
+adapter also enforces a minimum `glab` version before running commands and
+reports it via `ga doctor`; an older `glab` fails explicitly (ADR-0014).
+
 Credentials are never reinterpreted across providers: GitHub tokens are stripped
 before invoking the GitLab adapter, which relies on `glab` for auth
 (ADR-0013/0014).
