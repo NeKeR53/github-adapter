@@ -1,4 +1,10 @@
-<!-- Feature or capability request for ga -->
+---
+name: Feature request
+about: Suggest a capability or command surface for ga
+title: ''
+labels: enhancement
+assignees: ''
+---
 
 ### Problem
 

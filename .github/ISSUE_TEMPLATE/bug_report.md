@@ -1,4 +1,10 @@
-<!-- Bug report for ga -->
+---
+name: Bug report
+about: Report a problem with ga
+title: ''
+labels: bug
+assignees: ''
+---
 
 ### Summary
 

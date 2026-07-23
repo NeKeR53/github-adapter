@@ -7,8 +7,10 @@
 ## Reporting a Vulnerability
 
 Please report security issues privately rather than opening a public issue.
-On GitLab, use the project's **Confidential issue** feature, or contact a
-maintainer directly.
+Use GitHub's [private vulnerability reporting][pvr] on this repository, or
+contact a maintainer directly.
+
+[pvr]: https://docs.github.com/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability
 
 Include:
 

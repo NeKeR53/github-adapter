@@ -32,7 +32,7 @@ make vet
 4. Update or add ADRs under `docs/adr` when a change alters a design decision.
 5. If you change the contract source, run `make contract` and `make docs` so the
    generated references in `docs/generated` stay in sync (ADR-0006).
-6. Open a merge request describing the change and the reasoning.
+6. Open a pull request describing the change and the reasoning.
 
 ## Design principles
 
