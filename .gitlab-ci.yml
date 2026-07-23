@@ -1,0 +1,49 @@
+# Deterministic, offline CI (ADR-0015): no network access during tests.
+# Shared runners are Linux; ga's build targets are macOS + Windows (ADR-0008),
+# but the Go test suite is platform-neutral and runs here as the gate.
+stages:
+  - verify
+
+default:
+  image: golang:1.26
+
+variables:
+  GOFLAGS: "-mod=mod"
+  GOTOOLCHAIN: "local"
+
+.go-cache: &go-cache
+  cache:
+    key:
+      files:
+        - go.mod
+    paths:
+      - .gocache
+  before_script:
+    - export GOPATH="$CI_PROJECT_DIR/.gopath"
+    - export GOCACHE="$CI_PROJECT_DIR/.gocache"
+
+fmt:
+  stage: verify
+  <<: *go-cache
+  script:
+    - test -z "$(gofmt -l .)" || { echo 'gofmt needed:'; gofmt -l .; exit 1; }
+
+vet:
+  stage: verify
+  <<: *go-cache
+  script:
+    - go vet ./...
+
+test:
+  stage: verify
+  <<: *go-cache
+  script:
+    - go test ./...
+
+cross-build:
+  stage: verify
+  <<: *go-cache
+  script:
+    - GOOS=darwin  GOARCH=arm64 go build ./...
+    - GOOS=darwin  GOARCH=amd64 go build ./...
+    - GOOS=windows GOARCH=amd64 go build ./...

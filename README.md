@@ -131,3 +131,13 @@ make docs    # regenerate the compatibility matrix
 
 Linux is outside v1 scope (ADR-0008). Live provider tests against real GitLab
 sandboxes are kept separate from deterministic CI (ADR-0015).
+
+## Contributing
+
+Contributions are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the
+workflow and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) for community
+expectations. Security reports go through [`SECURITY.md`](SECURITY.md).
+
+## License
+
+Released under the [MIT License](LICENSE).
