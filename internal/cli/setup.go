@@ -71,7 +71,9 @@ func cmdSetup(args []string, s Streams) int {
 	} else {
 		fmt.Fprintln(s.Stdout, "Add the shim directory to the front of your PATH:")
 		fmt.Fprintf(s.Stdout, "  export PATH=\"%s:$PATH\"   # macOS/Linux shells\n", dir)
-		fmt.Fprintf(s.Stdout, "  setx PATH \"%s;%%PATH%%\"     # Windows\n", dir)
+		powerShellDir := strings.ReplaceAll(dir, "'", "''")
+		fmt.Fprintf(s.Stdout, "  $env:PATH = '%s;' + $env:PATH   # Windows PowerShell (current session)\n", powerShellDir)
+		fmt.Fprintln(s.Stdout, "  Add the same directory through Windows Environment Variables to persist it.")
 	}
 	fmt.Fprintln(s.Stdout, "Run 'ga doctor' to verify resolution order.")
 	return 0

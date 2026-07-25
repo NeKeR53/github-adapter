@@ -55,9 +55,10 @@ func Installed() (bool, error) {
 	return false, err
 }
 
-// Install writes the gh shim into the shim directory. On POSIX it symlinks (or
-// copies) the current ga binary under the name `gh`; on Windows it writes a
-// `gh.exe` copy. The native GitHub CLI is never overwritten (ADR-0010).
+// Install copies the current ga binary into the dedicated shim directory under
+// the name gh. The installed shim stays usable if the source build artifact is
+// later moved or cleaned, and the native GitHub CLI is never overwritten
+// (ADR-0010).
 func Install(gaBinary string) (string, error) {
 	dir, err := Dir()
 	if err != nil {
@@ -71,17 +72,8 @@ func Install(gaBinary string) (string, error) {
 		return "", err
 	}
 	_ = os.Remove(target)
-	if runtime.GOOS == "windows" {
-		if err := copyFile(gaBinary, target); err != nil {
-			return "", err
-		}
-		return target, nil
-	}
-	if err := os.Symlink(gaBinary, target); err != nil {
-		// Fall back to a copy when symlinks are unavailable.
-		if err := copyFile(gaBinary, target); err != nil {
-			return "", err
-		}
+	if err := copyFile(gaBinary, target); err != nil {
+		return "", err
 	}
 	return target, nil
 }

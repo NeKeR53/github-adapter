@@ -27,7 +27,8 @@ type IO struct {
 func scrubGitHubTokens(env []string) []string {
 	out := make([]string, 0, len(env))
 	for _, kv := range env {
-		if hasKey(kv, "GH_TOKEN") || hasKey(kv, "GITHUB_TOKEN") {
+		if hasKey(kv, "GH_TOKEN") || hasKey(kv, "GITHUB_TOKEN") ||
+			hasKey(kv, "GH_ENTERPRISE_TOKEN") || hasKey(kv, "GITHUB_ENTERPRISE_TOKEN") {
 			continue
 		}
 		out = append(out, kv)
