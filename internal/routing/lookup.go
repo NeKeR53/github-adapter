@@ -12,19 +12,10 @@ import (
 // through PATH.
 var ErrExecutableNotFound = errors.New("executable not found on PATH")
 
-// exeName appends the Windows extension when needed (ADR-0008).
-func exeName(name string) string {
-	if runtime.GOOS == "windows" && !strings.HasSuffix(strings.ToLower(name), ".exe") {
-		return name + ".exe"
-	}
-	return name
-}
-
 // lookPathExcluding resolves name through PATH while skipping any directory in
 // excludeDirs. This lets GitHub pass-through find the *next* real gh outside the
 // shim directory (ADR-0010) instead of recursively invoking the shim.
 func lookPathExcluding(name string, excludeDirs []string) (string, error) {
-	target := exeName(name)
 	for _, dir := range filepath.SplitList(os.Getenv("PATH")) {
 		if dir == "" {
 			dir = "."
@@ -32,12 +23,37 @@ func lookPathExcluding(name string, excludeDirs []string) (string, error) {
 		if isExcluded(dir, excludeDirs) {
 			continue
 		}
-		candidate := filepath.Join(dir, target)
-		if isExecutable(candidate) {
-			return candidate, nil
+		for _, target := range executableNames(name) {
+			candidate := filepath.Join(dir, target)
+			if isExecutable(candidate) {
+				return candidate, nil
+			}
 		}
 	}
 	return "", ErrExecutableNotFound
+}
+
+// executableNames mirrors Windows PATH resolution by honoring PATHEXT. On
+// POSIX, executable names are used exactly as provided.
+func executableNames(name string) []string {
+	if runtime.GOOS != "windows" || filepath.Ext(name) != "" {
+		return []string{name}
+	}
+	exts := filepath.SplitList(os.Getenv("PATHEXT"))
+	if len(exts) == 0 {
+		exts = []string{".COM", ".EXE", ".BAT", ".CMD"}
+	}
+	names := make([]string, 0, len(exts))
+	for _, ext := range exts {
+		if ext == "" {
+			continue
+		}
+		if !strings.HasPrefix(ext, ".") {
+			ext = "." + ext
+		}
+		names = append(names, name+ext)
+	}
+	return names
 }
 
 // lookPath resolves name through PATH with no exclusions.

@@ -202,9 +202,9 @@ Contract version 1.0.0 · pinned gh 2.92.0 · backing CLI glab (ADR-0014).
 | `variable get` | supported | maps to glab variable |
 | `variable list` | supported | maps to glab variable |
 | `variable set` | supported | maps to glab variable |
-| `workflow` | partial | maps to GitLab CI configuration via glab ci |
-| `workflow disable` | partial | maps to GitLab CI configuration via glab ci |
-| `workflow enable` | partial | maps to GitLab CI configuration via glab ci |
-| `workflow list` | partial | maps to GitLab CI configuration via glab ci |
-| `workflow run` | partial | maps to GitLab CI configuration via glab ci |
-| `workflow view` | partial | maps to GitLab CI configuration via glab ci |
+| `workflow` | unsupported | GitHub Actions workflow definitions have no equivalent glab command |
+| `workflow disable` | unsupported | GitHub Actions workflow definitions have no equivalent glab command |
+| `workflow enable` | unsupported | GitHub Actions workflow definitions have no equivalent glab command |
+| `workflow list` | unsupported | GitHub Actions workflow definitions have no equivalent glab command |
+| `workflow run` | unsupported | GitHub Actions workflow definitions have no equivalent glab command |
+| `workflow view` | unsupported | GitHub Actions workflow definitions have no equivalent glab command |

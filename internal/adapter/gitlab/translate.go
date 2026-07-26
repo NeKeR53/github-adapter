@@ -65,6 +65,16 @@ func Translate(args []string) (*Plan, error) {
 		}
 		return &Plan{GlabArgs: glabArgs, Entry: entry}, nil
 	}
+	// co is a one-word leaf alias for pr checkout; the following argument is a
+	// target, not another command word.
+	if args[0] == "co" {
+		entry, _ := lookup("co")
+		glabArgs, err := mapCommand("co", args[1:])
+		if err != nil {
+			return nil, err
+		}
+		return &Plan{GlabArgs: glabArgs, Entry: entry}, nil
+	}
 	path, rest := commandPath(args)
 	entry, ok := lookup(path)
 	if !ok {
@@ -85,17 +95,29 @@ func Translate(args []string) (*Plan, error) {
 // translation applied per command family.
 func mapCommand(command string, rest []string) ([]string, error) {
 	switch {
+	case command == "pr":
+		return append([]string{"mr"}, translateFlags(rest, prFlags)...), nil
+	case command == "issue" || command == "label" || command == "release" || command == "variable":
+		return append([]string{command}, rest...), nil
+	case command == "run":
+		return append([]string{"ci"}, rest...), nil
 	case strings.HasPrefix(command, "pr "):
 		return mapPR(strings.TrimPrefix(command, "pr "), rest)
 	case command == "co":
 		// gh alias for "pr checkout" -> glab mr checkout.
 		return append([]string{"mr", "checkout"}, translateFlags(rest, prFlags)...), nil
+	case command == "issue comment":
+		return append([]string{"issue", "note"}, translateFlags(rest, noteFlags)...), nil
 	case strings.HasPrefix(command, "issue "):
 		return append([]string{"issue", verb(command, "issue ")}, translateFlags(rest, issueFlags)...), nil
 	case strings.HasPrefix(command, "repo "):
 		return append([]string{"repo", verb(command, "repo ")}, translateFlags(rest, repoFlags)...), nil
 	case strings.HasPrefix(command, "release "):
 		return append([]string{"release", verb(command, "release ")}, translateFlags(rest, nil)...), nil
+	case strings.HasPrefix(command, "label "):
+		return append([]string{"label", verb(command, "label ")}, translateFlags(rest, nil)...), nil
+	case strings.HasPrefix(command, "variable "):
+		return append([]string{"variable", verb(command, "variable ")}, translateFlags(rest, nil)...), nil
 	case strings.HasPrefix(command, "run "):
 		return append([]string{"ci", verb(command, "run ")}, translateFlags(rest, nil)...), nil
 	case strings.HasPrefix(command, "auth "):
@@ -113,6 +135,18 @@ func mapPR(sub string, rest []string) ([]string, error) {
 	switch sub {
 	case "ready":
 		return append([]string{"mr", "update", "--ready"}, translateFlags(rest, prFlags)...), nil
+	case "review":
+		for i, arg := range rest {
+			switch arg {
+			case "--request-changes":
+				return nil, &UnsupportedError{Command: "pr review", Reason: "GitLab has no request-changes review state"}
+			case "--approve":
+				remaining := append([]string{}, rest[:i]...)
+				remaining = append(remaining, rest[i+1:]...)
+				return append([]string{"mr", "approve"}, translateFlags(remaining, prFlags)...), nil
+			}
+		}
+		return append([]string{"mr", "note"}, translateFlags(rest, noteFlags)...), nil
 	default:
 		return append([]string{"mr", sub}, translateFlags(rest, prFlags)...), nil
 	}
@@ -130,10 +164,20 @@ var prFlags = flagMap{
 	"--base": "--target-branch",
 	"--head": "--source-branch",
 	"--body": "--description",
+	"-B":     "--target-branch",
+	"-H":     "--source-branch",
+	"-b":     "--description",
 }
 
 var issueFlags = flagMap{
 	"--body": "--description",
+	"-b":     "--description",
+}
+
+var noteFlags = flagMap{
+	"--body":    "--message",
+	"-b":        "--message",
+	"--comment": "",
 }
 
 var repoFlags = flagMap{}
@@ -146,6 +190,12 @@ func translateFlags(args []string, m flagMap) []string {
 	}
 	out := make([]string, 0, len(args))
 	for _, a := range args {
+		if repl, ok := m[a]; ok {
+			if repl != "" {
+				out = append(out, repl)
+			}
+			continue
+		}
 		if !strings.HasPrefix(a, "--") {
 			out = append(out, a)
 			continue

@@ -3,6 +3,7 @@ package gitlab
 import (
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 
 	"github.com/alexandre/githubadapter/internal/ghcontract"
@@ -26,6 +27,20 @@ func TestMatrixCommandsExistInContract(t *testing.T) {
 	for _, e := range Matrix() {
 		if !valid[e.Command] {
 			t.Errorf("matrix command %q is not in the gh %s contract", e.Command, c.GhVersion)
+		}
+	}
+}
+
+// TestAdvertisedCommandsHaveTranslation prevents the compatibility matrix from
+// promising a command family that mapCommand cannot produce. API is excluded
+// because its translation necessarily requires a concrete allowlisted endpoint.
+func TestAdvertisedCommandsHaveTranslation(t *testing.T) {
+	for _, entry := range Matrix() {
+		if entry.Support == Unsupported || entry.Command == "api" {
+			continue
+		}
+		if _, err := Translate(strings.Fields(entry.Command)); err != nil {
+			t.Errorf("matrix advertises %q as %s, but translation fails: %v", entry.Command, entry.Support, err)
 		}
 	}
 }

@@ -61,8 +61,7 @@ var familyDefaults = map[string]familyDefault{
 	"co":       {Supported, "alias for pr checkout -> glab mr checkout"},
 
 	// CI/CD families map to GitLab pipelines with boundaries.
-	"run":      {Partial, "maps to GitLab CI pipelines via glab ci"},
-	"workflow": {Partial, "maps to GitLab CI configuration via glab ci"},
+	"run": {Partial, "maps to GitLab CI pipelines via glab ci"},
 
 	// Provider-owned families.
 	"auth": {Partial, "delegated to glab auth; GitHub-specific flags rejected (ADR-0013)"},
@@ -90,6 +89,7 @@ var familyDefaults = map[string]familyDefault{
 	"completion":  {Unsupported, "shell completion is generated for gh, not glab"},
 	"licenses":    {Unsupported, "gh license templates are GitHub-specific"},
 	"preview":     {Unsupported, "gh preview features are GitHub-specific"},
+	"workflow":    {Unsupported, "GitHub Actions workflow definitions have no equivalent glab command"},
 }
 
 // overrides classify individual commands that diverge from their family default
